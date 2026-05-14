@@ -1,0 +1,341 @@
+/**
+ * Floating Buttons Unified Style
+ * Konsisten untuk Font Settings, Music, dan Audio Reader buttons
+ */
+
+/* ============================================
+   FLOATING BUTTONS CONTAINER
+   ============================================ */
+
+.floating-buttons-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ============================================
+   FLOATING BUTTON BASE STYLE
+   ============================================ */
+
+.floating-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 501;
+}
+
+.floating-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.floating-btn:active {
+    transform: scale(0.95);
+}
+
+/* Audio Reader Button */
+.audio-reader-btn {
+    background: rgba(78, 130, 180, 0.85);
+    color: white;
+}
+
+.audio-reader-btn:hover {
+    background: rgba(78, 130, 180, 0.95);
+}
+
+/* Music Button (created by music-player.js) */
+.music-btn {
+    background: rgba(180, 120, 60, 0.85);
+    color: white;
+}
+
+.music-btn:hover {
+    background: rgba(180, 120, 60, 0.95);
+}
+
+/* Font Settings Button */
+.floating-btn-font {
+    background: rgba(212, 175, 55, 0.85);
+    color: #1a0f0a;
+}
+
+.floating-btn-font:hover {
+    background: rgba(212, 175, 55, 0.95);
+}
+
+/* ============================================
+   FLOATING PANELS UNIFIED STYLE
+   ============================================ */
+
+.floating-panel,
+.audio-reader-panel,
+#musicControlPanel {
+    position: fixed;
+    right: 90px;
+    background: linear-gradient(135deg, rgba(26, 15, 10, 0.98) 0%, rgba(45, 25, 15, 0.98) 100%);
+    border: 2px solid rgba(212, 175, 55, 0.6);
+    border-radius: 12px;
+    padding: 12px;
+    width: 260px;
+    max-width: 260px;
+    min-width: 260px;
+    z-index: 498;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    display: none;
+    max-height: 500px;
+    overflow-y: auto;
+    font-family: 'Cinzel', serif;
+}
+
+/* Audio Reader Panel Custom Border */
+.audio-reader-panel {
+    border-color: #4e82b4;
+}
+
+/* Music Control Panel Custom Border */
+#musicControlPanel {
+    border-color: #d4af37;
+}
+
+/* Font Settings Panel Custom Border */
+.floating-panel {
+    border-color: #d4af37;
+}
+
+/* ============================================
+   PANEL POSITIONING
+   ============================================ */
+
+/* Audio Reader Panel - MIDDLE-BOTTOM */
+.audio-reader-panel {
+    bottom: 60px;
+}
+
+/* Music Control Panel - MIDDLE */
+#musicControlPanel {
+    bottom: 60px;
+}
+
+/* Font Settings Panel - TOP */
+#fontSettingsPanel {
+    bottom: 60px;
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+.floating-panel::-webkit-scrollbar,
+.audio-reader-panel::-webkit-scrollbar,
+#musicControlPanel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.floating-panel::-webkit-scrollbar-track,
+.audio-reader-panel::-webkit-scrollbar-track,
+#musicControlPanel::-webkit-scrollbar-track {
+    background: rgba(139, 111, 71, 0.2);
+    border-radius: 10px;
+}
+
+.floating-panel::-webkit-scrollbar-thumb,
+.audio-reader-panel::-webkit-scrollbar-thumb,
+#musicControlPanel::-webkit-scrollbar-thumb {
+    background: rgba(139, 111, 71, 0.5);
+    border-radius: 10px;
+}
+
+.floating-panel::-webkit-scrollbar-thumb:hover,
+.audio-reader-panel::-webkit-scrollbar-thumb:hover,
+#musicControlPanel::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 111, 71, 0.8);
+}
+
+/* ============================================
+   RESPONSIVE - TABLET (1024px)
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .floating-buttons-container {
+        bottom: 25px;
+        right: 25px;
+        gap: 10px;
+    }
+
+    .floating-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+
+    .floating-panel,
+    .audio-reader-panel,
+    #musicControlPanel {
+        right: 85px;
+        width: 250px;
+        max-width: 250px;
+        min-width: 250px;
+        padding: 11px;
+    }
+
+    /* Audio Reader Panel - MIDDLE-BOTTOM */
+    .audio-reader-panel {
+        bottom: 55px;
+    }
+
+    /* Music Control Panel - MIDDLE */
+    #musicControlPanel {
+        bottom: 55px;
+    }
+
+    /* Font Settings Panel - TOP */
+    #fontSettingsPanel {
+        bottom: 55px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+    .floating-buttons-container {
+        bottom: 20px;
+        right: 20px;
+        gap: 10px;
+    }
+
+    .floating-btn {
+        width: 46px;
+        height: 46px;
+        font-size: 18px;
+    }
+
+    .floating-panel,
+    .audio-reader-panel,
+    #musicControlPanel {
+        right: 80px;
+        width: 240px;
+        max-width: 240px;
+        min-width: 240px;
+        padding: 10px;
+        max-height: 450px;
+    }
+
+    /* Audio Reader Panel - MIDDLE-BOTTOM */
+    .audio-reader-panel {
+        bottom: 50px;
+    }
+
+    /* Music Control Panel - MIDDLE */
+    #musicControlPanel {
+        bottom: 50px;
+    }
+
+    /* Font Settings Panel - TOP */
+    #fontSettingsPanel {
+        bottom: 50px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - SMALL MOBILE (480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+    .floating-buttons-container {
+        bottom: 15px;
+        right: 15px;
+        gap: 10px;
+    }
+
+    .floating-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .floating-panel,
+    .audio-reader-panel,
+    #musicControlPanel {
+        right: 75px;
+        width: 220px;
+        max-width: 220px;
+        min-width: 220px;
+        padding: 9px;
+        max-height: 420px;
+    }
+
+    /* Audio Reader Panel - MIDDLE-BOTTOM */
+    .audio-reader-panel {
+        bottom: 45px;
+    }
+
+    /* Music Control Panel - MIDDLE */
+    #musicControlPanel {
+        bottom: 45px;
+    }
+
+    /* Font Settings Panel - TOP */
+    #fontSettingsPanel {
+        bottom: 45px;
+    }
+}
+
+/* ============================================
+   EXTRA SMALL DEVICES (< 380px)
+   ============================================ */
+
+@media (max-width: 380px) {
+    .floating-buttons-container {
+        bottom: 12px;
+        right: 12px;
+        gap: 8px;
+    }
+
+    .floating-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 15px;
+    }
+
+    .floating-panel,
+    .audio-reader-panel,
+    #musicControlPanel {
+        right: 70px;
+        width: 210px;
+        max-width: 210px;
+        min-width: 210px;
+        padding: 8px;
+        max-height: 400px;
+        font-size: 0.9rem;
+    }
+
+    /* Audio Reader Panel - MIDDLE-BOTTOM */
+    .audio-reader-panel {
+        bottom: 40px;
+    }
+
+    /* Music Control Panel - MIDDLE */
+    #musicControlPanel {
+        bottom: 40px;
+    }
+
+    /* Font Settings Panel - TOP */
+    #fontSettingsPanel {
+        bottom: 40px;
+    }
+}

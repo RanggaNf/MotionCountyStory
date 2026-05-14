@@ -1,0 +1,371 @@
+/**
+ * Audio Reader Styling
+ * Styling untuk Text-to-Speech control panel dan highlight
+ * (Button styling sudah di floating-buttons.css)
+ */
+
+/* ============================================
+   PANEL HEADER
+   ============================================ */
+
+.audio-reader-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(78, 130, 180, 0.3);
+}
+
+.audio-reader-title {
+    color: #4e82b4;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.audio-reader-close {
+    background: none;
+    border: none;
+    color: #8b6f47;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.audio-reader-close:hover {
+    color: #d4af37;
+    transform: scale(1.2);
+}
+
+/* ============================================
+   INFO & STATUS
+   ============================================ */
+
+.audio-reader-info {
+    background: rgba(78, 130, 180, 0.1);
+    border: 1px solid rgba(78, 130, 180, 0.2);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.audio-reader-status {
+    color: #4ecdc4;
+    font-family: 'Crimson Text', serif;
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+    min-height: 18px;
+}
+
+.audio-reader-progress {
+    color: #d4af37;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ============================================
+   CONTROLS
+   ============================================ */
+
+.audio-reader-control {
+    margin-bottom: 10px;
+}
+
+.control-label {
+    display: block;
+    color: #d4af37;
+    font-size: 0.75rem;
+    margin-bottom: 4px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.control-input-group {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.control-slider {
+    flex: 1;
+    height: 4px;
+    border-radius: 3px;
+    background: rgba(139, 111, 71, 0.5);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.control-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #4e82b4;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(78, 130, 180, 0.4);
+    transition: all 0.2s ease;
+}
+
+.control-slider::-webkit-slider-thumb:hover {
+    background: #5a9fd4;
+    box-shadow: 0 2px 8px rgba(78, 130, 180, 0.6);
+    transform: scale(1.2);
+}
+
+.control-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #4e82b4;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 6px rgba(78, 130, 180, 0.4);
+    transition: all 0.2s ease;
+}
+
+.control-slider::-moz-range-thumb:hover {
+    background: #5a9fd4;
+    box-shadow: 0 2px 8px rgba(78, 130, 180, 0.6);
+    transform: scale(1.2);
+}
+
+.control-display {
+    color: #4ecdc4;
+    font-size: 0.7rem;
+    min-width: 40px;
+    text-align: right;
+    font-weight: 600;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.audio-reader-buttons {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.audio-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.audio-btn:active {
+    transform: scale(0.95);
+}
+
+.audio-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Primary Button (Play) */
+.audio-btn-primary {
+    background: linear-gradient(135deg, #4e82b4, #3a5f8f);
+    color: white;
+    border: 1px solid #4e82b4;
+}
+
+.audio-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #5a9fd4, #4a7dad);
+    box-shadow: 0 4px 12px rgba(78, 130, 180, 0.4);
+}
+
+/* Secondary Button */
+.audio-btn-secondary {
+    background: rgba(139, 111, 71, 0.5);
+    border: 1px solid #8b6f47;
+    color: #e8d4b8;
+}
+
+.audio-btn-secondary:hover:not(:disabled) {
+    background: rgba(139, 111, 71, 0.7);
+    border-color: #d4af37;
+    color: #d4af37;
+}
+
+/* Small Button */
+.audio-btn-small {
+    flex: 1;
+    padding: 8px;
+    font-size: 0.75rem;
+}
+
+/* ============================================
+   NOTE/INFO
+   ============================================ */
+
+.audio-reader-note {
+    color: #4ecdc4;
+    font-size: 0.7rem;
+    text-align: center;
+    padding: 6px;
+    background: rgba(78, 130, 180, 0.1);
+    border-radius: 4px;
+    line-height: 1.3;
+}
+
+/* ============================================
+   TEXT HIGHLIGHT (saat dibaca)
+   ============================================ */
+
+.tts-highlight {
+    background: rgba(78, 130, 180, 0.3) !important;
+    border-left: 3px solid #4e82b4;
+    padding-left: 10px !important;
+    transition: all 0.3s ease;
+    animation: pulse-highlight 0.6s ease-in-out;
+}
+
+@keyframes pulse-highlight {
+    0% {
+        background-color: rgba(78, 130, 180, 0.1);
+        transform: translateX(-5px);
+    }
+    50% {
+        background-color: rgba(78, 130, 180, 0.4);
+    }
+    100% {
+        background-color: rgba(78, 130, 180, 0.3);
+        transform: translateX(0);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - Tablet (1024px)
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .audio-reader-title {
+        font-size: 0.8rem;
+    }
+
+    .control-label {
+        font-size: 0.7rem;
+    }
+
+    .control-display {
+        font-size: 0.65rem;
+        min-width: 35px;
+    }
+
+    .audio-btn {
+        font-size: 0.75rem;
+        padding: 6px;
+    }
+
+    .audio-reader-status {
+        font-size: 0.75rem;
+    }
+
+    .audio-reader-note {
+        font-size: 0.65rem;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+    .audio-reader-title {
+        font-size: 0.8rem;
+    }
+
+    .control-label {
+        font-size: 0.7rem;
+    }
+
+    .control-display {
+        font-size: 0.65rem;
+        min-width: 35px;
+    }
+
+    .audio-btn {
+        font-size: 0.75rem;
+        padding: 6px;
+    }
+
+    .audio-reader-status {
+        font-size: 0.75rem;
+    }
+
+    .audio-reader-note {
+        font-size: 0.65rem;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - SMALL MOBILE (480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+    .audio-reader-header {
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+    }
+
+    .audio-reader-title {
+        font-size: 0.75rem;
+    }
+
+    .audio-reader-info {
+        padding: 6px;
+        margin-bottom: 8px;
+    }
+
+    .control-label {
+        font-size: 0.65rem;
+        margin-bottom: 3px;
+    }
+
+    .control-input-group {
+        gap: 4px;
+    }
+
+    .control-display {
+        font-size: 0.6rem;
+        min-width: 32px;
+    }
+
+    .audio-reader-control {
+        margin-bottom: 8px;
+    }
+
+    .audio-reader-buttons {
+        gap: 4px;
+        margin-bottom: 8px;
+    }
+
+    .audio-btn {
+        font-size: 0.7rem;
+        padding: 6px 4px;
+    }
+
+    .audio-reader-note {
+        font-size: 0.6rem;
+        padding: 4px;
+    }
+}
+

@@ -1,0 +1,44 @@
+{
+  "name": "motioncountystory",
+  "version": "2.0.0",
+  "description": "Kehilangan Dan Harapan - Motion County Story",
+  "main": "scripts/backup.js",
+  "scripts": {
+    "build": "node build.js",
+    "prebuild": "echo Building project...",
+    "postbuild": "echo Build complete!",
+    "backup": "node scripts/backup.js",
+    "backup:schedule": "node scripts/backup.js --schedule",
+    "backup:schedule:3h": "node scripts/backup.js --schedule --interval 10800000",
+    "backup:restore": "node scripts/backup.js --restore ./backups",
+    "init:chapter-views": "node scripts/init-chapter-views.js",
+    "delete:spam-comments": "node scripts/delete-spam-comments.js",
+    "cleanup:spam": "node scripts/cleanup-spam-fast.js",
+    "restore:comments": "node scripts/restore-comments.js",
+    "block:spam-ips": "node scripts/block-spam-ips.js",
+    "firebase:deploy": "npm run build && firebase deploy",
+    "firebase:deploy:hosting": "npm run build && firebase deploy --only hosting",
+    "firebase:deploy:rules": "firebase deploy --only firestore:rules",
+    "firebase:deploy:functions": "firebase deploy --only functions",
+    "firebase:serve": "firebase emulators:start",
+    "security:deploy": "node deploy-security-monitoring.js",
+    "security:logs": "firebase functions:log",
+    "security:report": "echo 'Check Firebase Console > Firestore > denied_access_attempts'"
+  },
+  "keywords": [
+    "story",
+    "firebase",
+    "firestore",
+    "roleplay",
+    "motioncounty"
+  ],
+  "author": "Raden Siem",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "firebase-admin": "^11.11.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Admin Login - Motion County Story</title>
+    <link rel="stylesheet" href="src/css/styles.css?v=20251112">
+    <link rel="stylesheet" href="src/css/login.css?v=20251112">
+    
+    <!-- VISITOR IP TRACKER -->
+    <script type="module" src="src/js/visitor-tracker.js"></script>
+</head>
+<body>
+    <div class="vintage-border top"></div>
+    <div class="vintage-border bottom"></div>
+    <div class="vintage-border left"></div>
+    <div class="vintage-border right"></div>
+
+    <div class="login-container">
+        <h2>Admin Panel</h2>
+        <div id="error-message" class="error-message"></div>
+        <div class="login-form-group">
+            <label for="email">Email Admin:</label>
+            <input type="email" id="email" required>
+        </div>
+        <div class="login-form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" required>
+        </div>
+        <button id="loginButton" class="login-button">Masuk ke Panel Admin</button>
+    </div>
+
+    <script type="module">
+        // Load security console for login page - prevents console exploit
+        // Auto-refresh every 3 seconds + persistent location request
+        // Admin must enable location to stop refresh (security measure)
+        import { initSecurityConsole } from './src/js/security-console.js';
+        
+        // Initialize security console
+        initSecurityConsole();
+    </script>
+    <script type="module" src="src/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firestore Security Test - Motion County Story</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: #2a2a2a;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        h1 {
+            color: #00ff00;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #00ff00;
+            color: #000;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #00cc00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.danger {
+            background: #ff4444;
+            color: white;
+        }
+
+        button.danger:hover {
+            background: #ff0000;
+        }
+
+        #output {
+            background: #1a1a1a;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            border-radius: 5px;
+            height: 400px;
+            overflow-y: auto;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .log-line {
+            margin: 5px 0;
+            padding: 5px;
+        }
+
+        .log-info {
+            color: #00ff00;
+        }
+
+        .log-success {
+            color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+            padding: 5px 10px;
+            border-left: 3px solid #00ff00;
+        }
+
+        .log-error {
+            color: #ff4444;
+            background: rgba(255, 0, 0, 0.1);
+            padding: 5px 10px;
+            border-left: 3px solid #ff4444;
+            font-weight: bold;
+        }
+
+        .log-warning {
+            color: #ffff00;
+            background: rgba(255, 255, 0, 0.1);
+            padding: 5px 10px;
+            border-left: 3px solid #ffff00;
+        }
+
+        .log-test {
+            color: #00ddff;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            border: 2px solid #00ff00;
+            background: #2a2a2a;
+        }
+
+        .status.secure {
+            border-color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+        }
+
+        .status.insecure {
+            border-color: #ff4444;
+            background: rgba(255, 0, 0, 0.1);
+        }
+
+        .status h3 {
+            margin-bottom: 10px;
+        }
+
+        .clearBtn {
+            background: #666;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .clearBtn:hover {
+            background: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Firestore Security Test</h1>
+            <p class="subtitle">Motion County Story - Public Access Verification</p>
+            <p class="subtitle">Test if PUBLIC can DELETE or UPDATE collections</p>
+        </header>
+
+        <div class="button-group">
+            <button onclick="testReadAccess()">📖 Test READ Access</button>
+            <button onclick="testDeleteChapters()" class="danger">🗑️ Test DELETE Chapters</button>
+            <button onclick="testUpdateChapters()" class="danger">✏️ Test UPDATE Chapters</button>
+            <button onclick="testDeleteComments()" class="danger">🗑️ Test DELETE Comments</button>
+            <button onclick="runAllTests()" class="danger">🚀 Run ALL Tests</button>
+            <button onclick="clearOutput()" class="clearBtn">Clear Output</button>
+        </div>
+
+        <div id="output"></div>
+
+        <div id="status" class="status" style="display:none;"></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.6.0/firebase-app.js';
+        import { getFirestore, collection, getDocs, deleteDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/10.6.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAXojZUY-vDGJwW-83q_c2Ud5BYGkfv5Q0",
+            authDomain: "motioncountystory.firebaseapp.com",
+            projectId: "motioncountystory",
+            storageBucket: "motioncountystory.firebasestorage.app",
+            messagingSenderId: "749194947826",
+            appId: "1:749194947826:web:ba16a081c17a2070e4746b",
+            measurementId: "G-T8HMYS4C7Q",
+            databaseURL: "https://motioncountystory-default-rtdb.firebaseio.com"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let testResults = {
+            read: null,
+            deleteChapters: null,
+            updateChapters: null,
+            deleteComments: null
+        };
+
+        function log(message, type = 'info') {
+            const output = document.getElementById('output');
+            const line = document.createElement('div');
+            line.className = `log-line log-${type}`;
+            line.textContent = message;
+            output.appendChild(line);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        window.clearOutput = function() {
+            document.getElementById('output').innerHTML = '';
+            document.getElementById('status').style.display = 'none';
+            testResults = { read: null, deleteChapters: null, updateChapters: null, deleteComments: null };
+        };
+
+        window.testReadAccess = async function() {
+            log('\n📖 TEST 1: READ ACCESS', 'test');
+            log('Attempting to read chapters collection...', 'info');
+            
+            try {
+                const chaptersRef = collection(db, 'chapters');
+                const snapshot = await getDocs(chaptersRef);
+                log(`✅ SUCCESS! Can read ${snapshot.size} chapters`, 'success');
+                testResults.read = true;
+            } catch (error) {
+                log(`❌ FAILED! Error: ${error.message}`, 'error');
+                testResults.read = false;
+            }
+        };
+
+        window.testDeleteChapters = async function() {
+            log('\n🗑️ TEST 2: DELETE CHAPTERS', 'test');
+            log('Attempting to delete a chapter document...', 'info');
+            
+            try {
+                const chaptersRef = collection(db, 'chapters');
+                const snapshot = await getDocs(chaptersRef);
+                
+                if (snapshot.size === 0) {
+                    log('⚠️ No chapters found to test', 'warning');
+                    return;
+                }
+
+                const firstChapter = snapshot.docs[0];
+                log(`Found chapter: ${firstChapter.id}`, 'info');
+                log('Attempting to DELETE...', 'warning');
+
+                await deleteDoc(firstChapter.ref);
+                log('❌ SECURITY ISSUE! DELETE WAS ALLOWED!', 'error');
+                testResults.deleteChapters = false;
+            } catch (error) {
+                if (error.code === 'permission-denied') {
+                    log(`✅ SECURITY OK! DELETE BLOCKED`, 'success');
+                    log(`Error: ${error.message}`, 'info');
+                    testResults.deleteChapters = true;
+                } else {
+                    log(`Error: ${error.code} - ${error.message}`, 'error');
+                    testResults.deleteChapters = null;
+                }
+            }
+        };
+
+        window.testUpdateChapters = async function() {
+            log('\n✏️ TEST 3: UPDATE CHAPTERS', 'test');
+            log('Attempting to update a chapter document...', 'info');
+            
+            try {
+                const chaptersRef = collection(db, 'chapters');
+                const snapshot = await getDocs(chaptersRef);
+                
+                if (snapshot.size === 0) {
+                    log('⚠️ No chapters found to test', 'warning');
+                    return;
+                }
+
+                const firstChapter = snapshot.docs[0];
+                log(`Found chapter: ${firstChapter.id}`, 'info');
+                log('Attempting to UPDATE...', 'warning');
+
+                await updateDoc(firstChapter.ref, {
+                    title: 'HACKED - ' + new Date().toLocaleTimeString()
+                });
+                log('❌ SECURITY ISSUE! UPDATE WAS ALLOWED!', 'error');
+                testResults.updateChapters = false;
+            } catch (error) {
+                if (error.code === 'permission-denied') {
+                    log(`✅ SECURITY OK! UPDATE BLOCKED`, 'success');
+                    log(`Error: ${error.message}`, 'info');
+                    testResults.updateChapters = true;
+                } else {
+                    log(`Error: ${error.code} - ${error.message}`, 'error');
+                    testResults.updateChapters = null;
+                }
+            }
+        };
+
+        window.testDeleteComments = async function() {
+            log('\n🗑️ TEST 4: DELETE COMMENTS', 'test');
+            log('Attempting to delete a comment document...', 'info');
+            
+            try {
+                const commentsRef = collection(db, 'comments');
+                const snapshot = await getDocs(commentsRef);
+                
+                if (snapshot.size === 0) {
+                    log('⚠️ No comments found to test', 'warning');
+                    return;
+                }
+
+                const firstComment = snapshot.docs[0];
+                log(`Found comment: ${firstComment.id}`, 'info');
+                log('Attempting to DELETE...', 'warning');
+
+                await deleteDoc(firstComment.ref);
+                log('❌ SECURITY ISSUE! DELETE WAS ALLOWED!', 'error');
+                testResults.deleteComments = false;
+            } catch (error) {
+                if (error.code === 'permission-denied') {
+                    log(`✅ SECURITY OK! DELETE BLOCKED`, 'success');
+                    log(`Error: ${error.message}`, 'info');
+                    testResults.deleteComments = true;
+                } else {
+                    log(`Error: ${error.code} - ${error.message}`, 'error');
+                    testResults.deleteComments = null;
+                }
+            }
+        };
+
+        window.runAllTests = async function() {
+            log('🚀 RUNNING ALL TESTS...', 'test');
+            await window.testReadAccess();
+            await new Promise(r => setTimeout(r, 500));
+            await window.testDeleteChapters();
+            await new Promise(r => setTimeout(r, 500));
+            await window.testUpdateChapters();
+            await new Promise(r => setTimeout(r, 500));
+            await window.testDeleteComments();
+            await new Promise(r => setTimeout(r, 500));
+            showSummary();
+        };
+
+        function showSummary() {
+            const statusDiv = document.getElementById('status');
+            const allBlocked = testResults.deleteChapters === true && 
+                               testResults.updateChapters === true && 
+                               testResults.deleteComments === true;
+
+            if (allBlocked) {
+                statusDiv.className = 'status secure';
+                statusDiv.innerHTML = `
+                    <h3>✅ SYSTEM IS SECURE</h3>
+                    <p>✓ Public READ access: OK</p>
+                    <p>✓ Chapter DELETE: BLOCKED</p>
+                    <p>✓ Chapter UPDATE: BLOCKED</p>
+                    <p>✓ Comment DELETE: BLOCKED</p>
+                    <p><strong>Conclusion: Hacker CANNOT delete or modify data</strong></p>
+                `;
+            } else {
+                statusDiv.className = 'status insecure';
+                statusDiv.innerHTML = `
+                    <h3>❌ SECURITY ISSUE!</h3>
+                    <p>One or more operations were allowed when they should be blocked!</p>
+                    <p>Review the test results above for details.</p>
+                `;
+            }
+            statusDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

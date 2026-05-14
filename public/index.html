@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Takdir Ven Louis dan Athas Vhawa - Motion County Story</title>
+    <link rel="stylesheet" href="src/css/styles.css?v=20251112">
+    <link rel="stylesheet" href="src/css/landing.css?v=20251112">
+    <link rel="stylesheet" href="src/css/index.css?v=20251112">
+    <link rel="stylesheet" href="src/css/comments-modern.css?v=20251120">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="module" src="src/js/chapters.js"></script>
+    <script type="module" src="src/js/views-counter.js"></script>
+    <script type="module" src="src/js/comments-modern.js"></script>
+    <script type="module" src="src/js/ip-blocker.js"></script>
+    <script src="src/js/settings.js"></script>
+    <script src="src/js/navigation.js"></script>
+    <script type="module" src="src/js/index.js"></script>
+    
+    <!-- VISITOR IP TRACKER -->
+    <script type="module" src="src/js/visitor-tracker.js"></script>
+    
+    <!-- REAL SECURITY CONSOLE - PUBLIC PAGE -->
+    <script type="module">
+        import { initPublicSecurityConsole } from './src/js/security-console-public.js';
+        initPublicSecurityConsole();
+    </script>
+</head>
+<body>
+    <!-- READING PROGRESS BAR -->
+    <div class="progress-bar" id="progressBar" style="position: fixed; top: 0; left: 0; width: 0; height: 4px; background: linear-gradient(90deg, #d4af37 0%, #ffeb3b 50%, #d4af37 100%); box-shadow: 0 0 12px rgba(212, 175, 55, 0.7); z-index: 9999; transition: width 0.3s ease;"></div>
+
+    <!-- Vintage Borders -->
+    <div class="vintage-border top"></div>
+    <div class="vintage-border bottom"></div>
+    <div class="vintage-border left"></div>
+    <div class="vintage-border right"></div>
+
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="top-nav">
+        <span class="nav-brand" style="cursor: default;">
+            <i class="fas fa-book-open"></i>
+            MOTION COUNTY STORY
+        </span>
+        <ul class="nav-menu">
+            <li><a href="/" class="active">Story</a></li>
+            <li><a href="/#chapters">Chapters</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/support.html">Support</a></li>
+        </ul>
+        <button class="nav-toggle">☰</button>
+    </nav>
+
+    <!-- Floating buttons dihapus - tidak digunakan lagi -->
+
+    <!-- Font Settings Panel dihapus - tidak digunakan lagi -->
+
+    <!-- Landing Hero Section -->
+    <section class="landing-hero" id="landingSection">
+        <div class="hero-content">
+            <h1 class="hero-title">Takdir Ven Louis dan Athas Vhawa</h1>
+            <div class="subtitle">Motion County Roleplay</div>
+            <p class="hero-subtitle">Sebuah kisah epik dari dunia MotionCounty Roleplay</p>
+            <div class="author-info">
+                Roleplay oleh: Akbar Ranggers & Yaraayay<br>
+                RedM/RDR2 MotionCounty Roleplay
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Chapters -->
+    <section class="chapters-section" id="chapters">
+        <h2 class="section-title">Daftar Chapter</h2>
+        <div class="chapter-grid" id="latestChapters"></div>
+    </section>
+
+    <!-- COMMENTS SECTION - MODERN -->
+    <section class="comments-section-modern" id="commentsSection">
+        <!-- Header -->
+        <div class="comments-header">
+            <h2>💬 Komentar & Saran Pembaca</h2>
+            <p>Bagikan pemikiran Anda tentang cerita ini</p>
+        </div>
+
+        <!-- Comment Form -->
+        <div class="comments-form-container">
+            <h3>Tambahkan Komentar</h3>
+            <form id="commentsModernForm" novalidate>
+                <div class="comment-form-group">
+                    <label for="commentsModernName">Nama Anda (max 2 kata)</label>
+                    <input type="text" id="commentsModernName" placeholder="Contoh: Keanu atau Keanu Reeves" autocomplete="off" required>
+                </div>
+                <div class="comment-form-group">
+                    <label for="commentsModernMessage">Komentar Anda</label>
+                    <textarea id="commentsModernMessage" placeholder="Tuliskan komentar Anda..." autocomplete="off" required></textarea>
+                </div>
+                <button type="submit" class="comment-submit-btn">📤 Kirim Komentar</button>
+                <div id="commentsModernMessage_result" class="comment-message"></div>
+            </form>
+        </div>
+
+        <!-- Comments List -->
+        <div class="comments-list-container">
+            <div id="commentsEmptyState" class="comments-empty-state" style="display: none;">
+                <p>📭 Belum ada komentar</p>
+                <p>Jadilah yang pertama memberikan komentar!</p>
+            </div>
+            <div id="commentsModernList" class="comments-list"></div>
+        </div>
+
+        <!-- See More Button -->
+        <div class="comments-see-more-container">
+            <button id="commentsSeemoreBtn" class="comments-see-more-btn">📖 Lihat Semua Komentar</button>
+        </div>
+    </section>
+
+    <!-- Hidden Chapter Filter -->
+    <select id="chapterFilter" style="display: none;"></select>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(26, 15, 10, 0.95); display: none; z-index: 9999; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <div class="loading-spinner" style="width: 60px; height: 60px; border: 4px solid rgba(212, 175, 55, 0.2); border-top: 4px solid #d4af37; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+        <style>
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        </style>
+    </div>
+
+    <footer>
+        <div style="text-align: center; padding: 40px 20px;">
+            <p>© 2025 Raden Siem</p>
+            <p style="margin-top: 10px;">Ditulis oleh Raden Siem dari Cerita Roleplay Akbar Ranggers &amp; Yaraayay</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        // Font Settings Handler dihapus - tidak digunakan lagi
+
+        // Load chapters
+        document.addEventListener('DOMContentLoaded', function() {
+            // Trigger chapters.js to load chapter grid
+            // This will be handled by the module script tag
+        });
+
+        // Show loading overlay when navigating to chapter
+        document.addEventListener('click', function(e) {
+            const chapterCard = e.target.closest('.chapter-card');
+            if (chapterCard) {
+                const overlay = document.getElementById('loadingOverlay');
+                if (overlay) {
+                    overlay.style.display = 'flex';
+                    overlay.style.opacity = '1';
+                }
+                // Set timeout to hide overlay if page doesn't load (max 3 seconds)
+                setTimeout(() => {
+                    const overlay = document.getElementById('loadingOverlay');
+                    if (overlay && overlay.style.display === 'flex') {
+                        overlay.style.opacity = '0';
+                        setTimeout(() => {
+                            overlay.style.display = 'none';
+                        }, 200);
+                    }
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

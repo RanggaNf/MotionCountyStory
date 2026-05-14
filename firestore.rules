@@ -1,0 +1,298 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===== SECURITY FUNCTIONS =====
+    
+    // Check if IP is blocked
+    function isIpBlocked(ipAddress) {
+      return exists(/databases/$(database)/documents/blocked_ips/$(ipAddress));
+    }
+    
+    // Check if message contains spam/injection patterns
+    function isSpamContent(message) {
+      let lowerMsg = message.lower();
+      
+      // Common injection patterns
+      let hasScriptTag = lowerMsg.matches('.*<script.*') || lowerMsg.matches('.*<iframe.*') || lowerMsg.matches('.*<embed.*');
+      let hasEventHandler = lowerMsg.matches('.*onerror.*') || lowerMsg.matches('.*onclick.*') || lowerMsg.matches('.*onload.*');
+      let hasSqlKeywords = lowerMsg.matches('.*drop table.*') || lowerMsg.matches('.*delete from.*') || lowerMsg.matches('.*union select.*');
+      let hasJavascript = lowerMsg.matches('.*javascript:.*') || lowerMsg.matches('.*alert\\(.*') || lowerMsg.matches('.*confirm\\(.*');
+      
+      let hasManyUrls = message.matches('.*(http|https|www).*') && message.size() < 50;
+      let isTooShort = message.size() < 5;
+      let hasOnlySpaces = message.trim().size() == 0;
+      let hasExcessivePunctuation = message.matches('.*!!!.*') && message.size() < 20; // Simple check
+      
+      return hasScriptTag || hasEventHandler || hasSqlKeywords || hasJavascript || hasManyUrls || isTooShort || hasOnlySpaces || hasExcessivePunctuation;
+    }
+    
+    // Check if request is from authorized domain or is authenticated
+    function isFromAuthorizedSource() {
+      // Allow requests from:
+      // 1. Our authorized domains
+      // 2. Authenticated users (admin)
+      // 3. Prevent direct API access with origin check (if available)
+      let origin = request.headers['origin'];
+      let referer = request.headers['referer'];
+      
+      // Check origin header if present
+      let validOrigin = origin in [
+        'https://motioncountystory.web.app',
+        'http://localhost:5000',
+        'http://localhost:3000'
+      ];
+      
+      // Check referer header if present - using regex matches
+      let validReferer = referer != null && (
+        referer.matches('.*motioncountystory.web.app.*') ||
+        referer.matches('.*localhost:5000.*') ||
+        referer.matches('.*localhost:3000.*')
+      );
+      
+      // Allow if:
+      // - Has valid origin header, OR
+      // - Has valid referer header, OR
+      // - Is authenticated user, OR
+      // - Origin header is null (server-to-server)
+      return validOrigin || validReferer || request.auth != null || origin == null;
+    }
+    
+    // Check if request is from Firebase Console ONLY (no origin header = Firebase Admin SDK)
+    function isFromFirebaseConsole() {
+      // Firebase Console requests have no origin header
+      // This blocks application-based updates/deletes
+      let origin = request.headers['origin'];
+      return origin == null;
+    }
+    
+    // Admin emails yang diizinkan
+    function isAdmin() {
+      return request.auth != null && 
+             request.auth.token.email in [
+               'motioncountyrp@gmail.com',
+               'rangga102018@gmail.com'
+             ];
+    }
+
+    // ===== FUNGSI VALIDASI FIELD =====
+    // Validasi hanya field yang diizinkan yang ada di data baru
+    function validateFields(allowedFields) {
+      return request.resource.data.keys().hasAll(allowedFields) &&
+             request.resource.data.keys().removeAll(allowedFields).size() == 0;
+    }
+
+    // Validasi field dengan tipe data tertentu - STRICT (hanya allowed fields)
+    function validateContactFields() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['name', 'email', 'message', 'subject', 'timestamp', 'createdAt']) &&
+             ('name' in data) && data.name is string && data.name.size() > 0 &&
+             ('email' in data) && data.email is string && data.email.size() > 0 &&
+             ('message' in data) && data.message is string && data.message.size() > 0;
+    }
+
+    // Validasi field comments (publik bisa comment) - STRICT VALIDATION
+    // REQUIRED: name, message, user_ip, timestamp, createdAt, is_injection_attempt
+    // OPTIONAL: ip_check_timestamp, injection_attempt_number, payload_sample
+    function validateCommentFields() {
+      let data = request.resource.data;
+      
+      // ALLOWED: All possible comment fields
+      let allowedFields = ['name', 'message', 'timestamp', 'createdAt', 'user_ip', 'ip_check_timestamp', 
+                          'is_injection_attempt', 'injection_attempt_number', 'payload_sample'];
+      
+      // Check allowed fields only - but allow optional fields to be null or missing
+      let validFields = data.keys().hasOnly(allowedFields);
+      
+      // Check REQUIRED fields exist, have correct types, and are not empty
+      let hasName = ('name' in data) && data.name is string && data.name.size() > 0;
+      let hasMessage = ('message' in data) && data.message is string && data.message.size() > 0;
+      let hasUserIp = ('user_ip' in data) && data.user_ip is string && data.user_ip.size() > 0;
+      let hasTimestamp = ('timestamp' in data);
+      let hasCreatedAt = ('createdAt' in data) && data.createdAt is string && data.createdAt.size() > 0;
+      let hasInjectionFlag = ('is_injection_attempt' in data) && data.is_injection_attempt is bool;
+      
+      // Optional fields don't need validation, just allowed to be present
+      
+      // ALL required fields must be present
+      return validFields && hasName && hasMessage && hasUserIp && hasTimestamp && hasCreatedAt && hasInjectionFlag;
+    }
+
+    // Validasi field donations - ADMIN ONLY bisa create
+    function validateDonationFields() {
+      let data = request.resource.data;
+      
+      // ALLOWED FIELDS
+      let allowedFields = ['name', 'amount', 'timestamp', 'createdAt'];
+      
+      // Check allowed fields only
+      let validFields = data.keys().hasOnly(allowedFields);
+      
+      // Check REQUIRED fields exist, have correct types, and are valid
+      let hasName = ('name' in data) && data.name is string && data.name.size() > 0;
+      let hasAmount = ('amount' in data) && data.amount is number && data.amount > 0;
+      let hasCreatedAt = ('createdAt' in data) && data.createdAt is string && data.createdAt.size() > 0;
+      
+      // timestamp dari server (serverTimestamp)
+      let hasTimestamp = ('timestamp' in data);
+      
+      // ALL required fields must be present
+      return validFields && hasName && hasAmount && hasCreatedAt && hasTimestamp;
+    }
+
+    // Validasi field chapters (hanya admin)
+    function validateChapterFields() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['title', 'content', 'order', 'imageUrl', 'description', 'updatedAt']) &&
+             data.title is string &&
+             data.content is string;
+    }
+
+    // Validasi field segments (hanya admin)
+    function validateSegmentFields() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['chapterId', 'title', 'content', 'order', 'imageUrl', 'updatedAt']) &&
+             data.chapterId is string &&
+             data.title is string &&
+             data.content is string;
+    }
+
+    // ✅ NOTE: admin_whitelist collection REMOVED - emails now only in rules (isAdmin function)
+    // Email list is ONLY defined in isAdmin() function above for security!
+
+    // Koleksi admin_login_logs - activity log immutable dari aplikasi
+    // READ: Hanya admin
+    // CREATE: Authorized sources (untuk logging)
+    // UPDATE/DELETE: HANYA Firebase Console
+    match /admin_login_logs/{docId} {
+      allow read: if isFromAuthorizedSource() && isAdmin();
+      allow create: if isFromAuthorizedSource() && validateFields(['email', 'ip', 'userAgent', 'success', 'timestamp']);
+      allow update, delete: if isFromFirebaseConsole() && isAdmin();  // HANYA Firebase Console
+    }
+
+    // Koleksi blocked_ips - security immutable dari aplikasi
+    // READ: Hanya admin
+    // CREATE: Authorized sources (untuk logging)
+    // UPDATE/DELETE: HANYA Firebase Console
+    match /blocked_ips/{docId} {
+      allow read: if isFromAuthorizedSource() && isAdmin();
+      allow create: if isFromAuthorizedSource();  // Authorized sources dapat write untuk log blocked attempts
+      allow update, delete: if isFromFirebaseConsole() && isAdmin();  // HANYA Firebase Console
+    }
+
+    // Koleksi security_visitor_logs - PUBLIC dapat CREATE untuk visitor logging
+    // Admin hanya bisa read, tidak boleh update/delete (immutable log)
+    match /security_visitor_logs/{docId} {
+      allow read: if isFromAuthorizedSource() && isAdmin();
+      allow create: if true; // PUBLIC bisa log visitor data (security monitoring)
+      allow update: if false; // Tidak boleh update sama sekali - immutable
+      allow delete: if false; // Tidak boleh delete sama sekali - immutable audit log
+    }
+
+    // Koleksi chapters - read untuk semua
+    // CREATE: Admin dari aplikasi (authorized origin)
+    // UPDATE/DELETE: HANYA dari Firebase Console (no origin header)
+    match /chapters/{docId} {
+      allow read: if true;  // Public read allowed
+      allow create: if isFromAuthorizedSource() && isAdmin() && validateChapterFields();  // Admin bisa create di app
+      allow update: if isFromFirebaseConsole() && isAdmin();  // HANYA Firebase Console
+      allow delete: if isFromFirebaseConsole() && isAdmin();  // HANYA Firebase Console
+    }
+
+    // Koleksi segments - read untuk semua
+    // CREATE: Admin dari aplikasi (authorized origin)
+    // UPDATE/DELETE: HANYA dari Firebase Console (no origin header)
+    match /segments/{docId} {
+      allow read: if true;  // Public read allowed
+      allow create: if isFromAuthorizedSource() && isAdmin() && validateSegmentFields();  // Admin bisa create di app
+      allow update: if isFromFirebaseConsole() && isAdmin();  // HANYA Firebase Console
+      allow delete: if isFromFirebaseConsole() && isAdmin();  // HANYA Firebase Console
+    }
+
+    // Koleksi comments - publik bisa CREATE & READ ONLY (TIDAK BISA UPDATE/DELETE)
+    // AUTO SPAM DETECTION: Detects injection, URL spam, rate limiting
+    match /comments/{docId} {
+      allow read: if true;  // Public read allowed
+      allow create: if validateCommentFields() && 
+                       // 1. IP not already blocked
+                       !isIpBlocked(request.resource.data.user_ip) &&
+                       // 2. Message doesn't contain spam/injection patterns
+                       !isSpamContent(request.resource.data.message) &&
+                       // 3. From authorized source OR allow all (for public web)
+                       (isFromAuthorizedSource() || true);
+      allow update: if false; // Public TIDAK BISA UPDATE
+      allow delete: if false; // Public TIDAK BISA DELETE - hanya admin bisa
+    }
+
+    // Koleksi contacts - publik bisa create
+    // READ/UPDATE/DELETE: HANYA admin dari Firebase Console
+    match /contacts/{docId} {
+      allow create: if isFromAuthorizedSource() && validateContactFields();  // Public bisa create
+      allow read, update, delete: if isFromFirebaseConsole() && isAdmin();  // HANYA Firebase Console
+    }
+
+    // Koleksi visitor_ips - PUBLIC bisa CREATE untuk tracking IP
+    // READ: Hanya admin
+    // UPDATE/DELETE: HANYA Firebase Console (immutable log)
+    match /visitor_ips/{docId} {
+      allow read: if isFromAuthorizedSource() && isAdmin();
+      allow create: if true;  // PUBLIC bisa log visitor IP (monitoring)
+      allow update: if false; // Tidak boleh update sama sekali - immutable
+      allow delete: if false; // Tidak boleh delete sama sekali - immutable audit log
+    }
+
+    // Koleksi visitor_cookies - PUBLIC bisa CREATE untuk tracking cookies
+    // READ: Hanya admin
+    // UPDATE/DELETE: HANYA Firebase Console (immutable log)
+    match /visitor_cookies/{docId} {
+      allow read: if isFromAuthorizedSource() && isAdmin();
+      allow create: if true;  // PUBLIC bisa log visitor cookies (security trap)
+      allow update: if false; // Tidak boleh update sama sekali - immutable
+      allow delete: if false; // Tidak boleh delete sama sekali - immutable audit log
+    }
+
+    // Koleksi donations - ADMIN ONLY CREATE (input manual)
+    // READ: Admin bisa read
+    // UPDATE/DELETE: HANYA Firebase Console
+    match /donations/{docId} {
+      allow read: if isFromAuthorizedSource() && isAdmin();
+      allow create: if isFromAuthorizedSource() && isAdmin() && validateDonationFields();  // HANYA ADMIN bisa create
+      allow update: if false; // Tidak boleh update sama sekali - immutable
+      allow delete: if false; // Tidak boleh delete sama sekali - immutable audit log
+    }
+
+    // Koleksi chapter_views - PUBLIC bisa increment views dengan aman
+    // Structure: chapter_views/{chapterId}/views/{viewId}
+    // viewId = auto-generated document ID dari Firestore
+    // Contains: viewerId (for reference), viewedAt, timestamp
+    // READ: Public bisa read untuk lihat view count
+    // WRITE: Public bisa create view records tanpa auth
+    match /chapter_views/{chapterId} {
+      allow read: if true; // Public bisa baca view count
+      
+      // NEW: /views collection - setiap view = dokumen baru
+      match /views/{viewId} {
+        allow read: if true; // Public bisa baca views
+        allow create: if true; // PUBLIC bisa create view records tanpa auth
+      }
+      
+      // DEPRECATED: /viewers collection - keeping for backward compatibility
+      match /viewers/{viewerId} {
+        allow read: if true; // Public bisa baca viewers
+        allow create, write: if true; // PUBLIC bisa write tanpa auth
+      }
+    }
+
+    // Koleksi users (untuk menyimpan info admin)
+    match /users/{userId} {
+      allow read, write: if request.auth.uid == userId;
+      allow read: if isAdmin();
+    }
+
+    // Default: semua dokumen lain bisa dibaca publik, write hanya dari authorized source
+    match /{document=**} {
+      allow read: if true;  // Public read allowed
+      allow write: if isFromAuthorizedSource() && isAdmin();
+    }
+  }
+}

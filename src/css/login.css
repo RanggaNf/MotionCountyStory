@@ -1,0 +1,147 @@
+/* login.css - Login Page Styles */
+
+body {
+    font-family: 'Crimson Text', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #1a0f0a 0%, #2c1810 50%, #1a0f0a 100%);
+    background-attachment: fixed;
+    color: #e8d4b8;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(ellipse at 20% 50%, rgba(139, 111, 71, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.vintage-border {
+    display: none;
+}
+
+.login-container {
+    background: linear-gradient(135deg, rgba(26, 15, 10, 0.98) 0%, rgba(35, 20, 12, 0.96) 100%);
+    padding: 50px 40px;
+    border: 2px solid #c9a961;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    z-index: 100;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.8),
+        0 0 80px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(212, 175, 55, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.login-container h2 {
+    color: #d4af37;
+    text-align: center;
+    margin: 0 0 30px 0;
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.login-form-group {
+    margin-bottom: 20px;
+}
+
+.login-form-group label {
+    color: #d4af37;
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.login-form-group input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(26, 15, 10, 0.6);
+    border: 2px solid #8b6f47;
+    border-radius: 6px;
+    color: #e8d4b8;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.05rem;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.login-form-group input::placeholder {
+    color: #6b5c3b;
+}
+
+.login-form-group input:focus {
+    outline: none;
+    border-color: #d4af37;
+    background: rgba(26, 15, 10, 0.8);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.login-button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #8b6f47 0%, #6b5c3b 100%);
+    color: #e8d4b8;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.login-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #a89168 0%, #8b7850 100%);
+    box-shadow: 0 6px 16px rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+}
+
+.login-button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.error-message {
+    color: #ff9999;
+    margin-top: 15px;
+    text-align: center;
+    font-style: italic;
+    font-family: 'Crimson Text', serif;
+    font-size: 1rem;
+    display: none;
+    padding: 12px;
+    background: rgba(255, 107, 107, 0.1);
+    border-left: 3px solid #ff6b6b;
+    border-radius: 4px;
+}

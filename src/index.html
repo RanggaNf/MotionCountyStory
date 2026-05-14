@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Takdir Ven Louis dan Athas Vhawa - Motion County Story</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+    <link rel="stylesheet" href="src/css/landing.css">
+    <link rel="stylesheet" href="src/css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="module" src="src/js/chapters.js"></script>
+    <script type="module" src="src/js/views-counter.js"></script>
+    <script src="src/js/settings.js"></script>
+    <script src="src/js/navigation.js"></script>
+    <script type="module" src="src/js/index.js"></script>
+</head>
+<body>
+    <!-- READING PROGRESS BAR -->
+    <div class="progress-bar" id="progressBar" style="position: fixed; top: 0; left: 0; width: 0; height: 4px; background: linear-gradient(90deg, #d4af37 0%, #ffeb3b 50%, #d4af37 100%); box-shadow: 0 0 12px rgba(212, 175, 55, 0.7); z-index: 9999; transition: width 0.3s ease;"></div>
+
+    <!-- Vintage Borders -->
+    <div class="vintage-border top"></div>
+    <div class="vintage-border bottom"></div>
+    <div class="vintage-border left"></div>
+    <div class="vintage-border right"></div>
+
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="top-nav">
+        <span class="nav-brand" style="cursor: default;">
+            <i class="fas fa-book-open"></i>
+            MOTION COUNTY STORY
+        </span>
+        <ul class="nav-menu">
+            <li><a href="/" class="active">Story</a></li>
+            <li><a href="/#chapters">Chapters</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/support.html">Support</a></li>
+        </ul>
+        <button class="nav-toggle">☰</button>
+    </nav>
+
+    <!-- FLOATING BUTTONS (Font Settings, Comment) -->
+    <div class="floating-buttons" style="position: fixed; bottom: 30px; right: 30px; z-index: 500; display: flex; flex-direction: column; gap: 10px;">
+        <!-- Font Settings Button -->
+        <button class="floating-btn" id="fontSettingsBtn" title="Ukuran Font" style="background: rgba(212, 175, 55, 0.85); border: none; color: #1a0f0a; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+            <i class="fas fa-font"></i>
+        </button>
+        
+        <!-- Comment Button -->
+        <button class="floating-btn" id="commentBtn" title="Beri Komentar" style="background: rgba(100, 150, 200, 0.85); border: none; color: white; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+            <i class="fas fa-comments"></i>
+        </button>
+    </div>
+
+    <!-- FONT SETTINGS FLOATING PANEL -->
+    <div class="floating-panel" id="fontSettingsPanel" style="position: fixed; bottom: 100px; right: 30px; background: rgba(26, 15, 10, 0.98); border: 2px solid #d4af37; border-radius: 12px; padding: 20px; min-width: 220px; display: none; z-index: 499; box-shadow: 0 8px 24px rgba(0,0,0,0.4); backdrop-filter: blur(10px);">
+        <div style="color: #d4af37; font-family: 'Cinzel', serif; font-size: 1rem; margin-bottom: 15px; font-weight: 600; text-align: center;">
+            ⚙️ Ukuran Font
+        </div>
+        <div class="font-size-controls" style="display: flex; flex-direction: column; gap: 10px;">
+            <button class="font-size-btn" data-size="small" style="background: rgba(139, 111, 71, 0.5); border: 1px solid #8b6f47; color: #e8d4b8; padding: 8px 12px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; width: 100%; text-align: center; font-family: 'Crimson Text', serif;">
+                📝 Kecil
+            </button>
+            <button class="font-size-btn" data-size="normal" style="background: rgba(139, 111, 71, 0.5); border: 1px solid #8b6f47; color: #e8d4b8; padding: 8px 12px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; width: 100%; text-align: center; font-family: 'Crimson Text', serif;">
+                📄 Normal
+            </button>
+            <button class="font-size-btn" data-size="large" style="background: rgba(139, 111, 71, 0.5); border: 1px solid #8b6f47; color: #e8d4b8; padding: 8px 12px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; width: 100%; text-align: center; font-family: 'Crimson Text', serif;">
+                📖 Besar
+            </button>
+            <button class="font-size-btn" data-size="xlarge" style="background: rgba(139, 111, 71, 0.5); border: 1px solid #8b6f47; color: #e8d4b8; padding: 8px 12px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; width: 100%; text-align: center; font-family: 'Crimson Text', serif;">
+                📕 Sangat Besar
+            </button>
+        </div>
+    </div>
+
+    <style>
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4) !important;
+        }
+        
+        .floating-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .font-size-btn:hover {
+            border-color: #d4af37 !important;
+            color: #d4af37 !important;
+        }
+    </style>
+
+    <!-- COMMENT MODAL -->
+    <div class="modal" id="commentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>💬 Berikan Komentar</h2>
+                <button class="close-btn" onclick="document.getElementById('commentModal').style.display='none'">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: #e8d4b8; margin-bottom: 20px; font-family: 'Crimson Text', serif; font-size: 1rem;">
+                    Bagikan pemikiran Anda tentang cerita ini.
+                </p>
+                <form id="commentForm">
+                    <div class="form-group">
+                        <label for="comment_name">Nama Anda</label>
+                        <input type="text" id="comment_name" placeholder="Masukkan nama Anda" required style="width: 100%; padding: 10px; background: rgba(26, 15, 10, 0.5); border: 1px solid #8b6f47; color: #e8d4b8; border-radius: 4px; font-family: 'Crimson Text', serif;">
+                    </div>
+                    <div class="form-group">
+                        <label for="comment_message">Komentar Anda</label>
+                        <textarea id="comment_message" placeholder="Tuliskan komentar Anda..." required style="width: 100%; padding: 10px; min-height: 100px; background: rgba(26, 15, 10, 0.5); border: 1px solid #8b6f47; color: #e8d4b8; border-radius: 4px; font-family: 'Crimson Text', serif; resize: none;"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #6b96c8, #5080aa); border: none; color: white; border-radius: 4px; cursor: pointer; font-family: 'Cinzel', serif; font-weight: 600; transition: all 0.3s ease;">
+                        Kirim Komentar
+                    </button>
+                </form>
+                <div id="commentMessage" style="margin-top: 15px; color: #d4af37; text-align: center; display: none;">Terima kasih atas komentar Anda!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Landing Hero Section -->
+    <section class="landing-hero" id="landingSection">
+        <div class="hero-content">
+            <h1 class="hero-title">Takdir Ven Louis dan Athas Vhawa</h1>
+            <div class="subtitle">Motion County Roleplay</div>
+            <p class="hero-subtitle">Sebuah kisah epik dari dunia MotionCounty Roleplay</p>
+            <div class="author-info">
+                Roleplay oleh: Akbar Ranggers & Yaraayay<br>
+                RedM/RDR2 MotionCounty Roleplay
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Chapters -->
+    <section class="chapters-section" id="chapters">
+        <h2 class="section-title">Daftar Chapter</h2>
+        <div class="chapter-grid" id="latestChapters"></div>
+    </section>
+
+    <!-- Komentar & Saran Section (Landing Page Only) -->
+    <section class="comments-section" id="commentsSection" style="max-width: 1000px; margin: 80px auto; padding: 40px 20px; background: linear-gradient(180deg, rgba(42, 24, 15, 0.4) 0%, rgba(26, 15, 10, 0.5) 100%); border-radius: 12px; backdrop-filter: blur(5px);">
+        <h2 class="section-title" style="text-align: center; color: #d4af37; font-family: 'Cinzel', serif; font-size: 2.5rem; margin-bottom: 50px;">
+            💬 Komentar & Saran Pembaca
+        </h2>
+        <div id="commentsDisplay" style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+            <div style="text-align: center; color: #a89168; font-family: 'Crimson Text', serif; font-size: 1.1rem; padding: 40px;">
+                Belum ada komentar. Jadilah yang pertama memberikan komentar!
+            </div>
+        </div>
+        <div id="seeMoreContainer" style="text-align: center; margin-top: 40px; display: none;">
+            <button id="seeMoreBtn" style="padding: 14px 32px; background: linear-gradient(135deg, #d4af37 0%, #ffeb3b 50%, #d4af37 100%); border: 2px solid #8b6f47; color: #1a0f0a; border-radius: 8px; cursor: pointer; font-family: 'Cinzel', serif; font-weight: 700; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-size: 1.05rem; letter-spacing: 1px; box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2); text-transform: uppercase; position: relative; overflow: hidden;">
+                📖 Lihat Semua Komentar
+            </button>
+            <style>
+                #seeMoreBtn::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                    transition: left 0.5s ease;
+                    z-index: 0;
+                }
+                #seeMoreBtn:hover::before {
+                    left: 100%;
+                }
+                #seeMoreBtn:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+                    letter-spacing: 2px;
+                }
+                #seeMoreBtn:active {
+                    transform: translateY(-1px);
+                    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+                }
+                #seeMoreBtn.hidden-state {
+                    background: linear-gradient(135deg, #8b6f47 0%, #6b5537 100%);
+                    color: #e8d4b8;
+                    border-color: #d4af37;
+                }
+            </style>
+        </div>
+    </section>
+
+    <!-- Hidden Chapter Filter -->
+    <select id="chapterFilter" style="display: none;"></select>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(26, 15, 10, 0.95); display: none; z-index: 9999; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <div class="loading-spinner" style="width: 60px; height: 60px; border: 4px solid rgba(212, 175, 55, 0.2); border-top: 4px solid #d4af37; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+        <style>
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        </style>
+    </div>
+
+    <footer>
+        <div style="text-align: center; padding: 40px 20px;">
+            <p>© 2025 Raden Siem</p>
+            <p style="margin-top: 10px;">Ditulis oleh Raden Siem dari Cerita Roleplay Akbar Ranggers &amp; Yaraayay</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { submitComment, loadComments } from './js/comment-handler.js';
+
+        // Font Settings Handler
+        document.getElementById('fontSettingsBtn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            const panel = document.getElementById('fontSettingsPanel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        });
+
+        document.querySelectorAll('.font-size-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const size = this.dataset.size;
+                const sizes = { small: '14px', normal: '16px', large: '18px', xlarge: '20px' };
+                document.body.style.fontSize = sizes[size];
+                localStorage.setItem('fontSize', size);
+                document.getElementById('fontSettingsPanel').style.display = 'none';
+            });
+        });
+
+        // Load saved font size
+        const savedFontSize = localStorage.getItem('fontSize') || 'normal';
+        const sizes = { small: '14px', normal: '16px', large: '18px', xlarge: '20px' };
+        document.body.style.fontSize = sizes[savedFontSize];
+
+        // Comment Modal Handler
+        document.getElementById('commentBtn').addEventListener('click', function() {
+            document.getElementById('commentModal').style.display = 'block';
+        });
+
+        // Comment Form Submission Handler
+        document.getElementById('commentForm').addEventListener('submit', async function(e) {
+            // Prevent default form submission dan validation popup
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const nameInput = document.getElementById('comment_name');
+            const messageInput = document.getElementById('comment_message');
+            const msgEl = document.getElementById('commentMessage');
+            const submitBtn = this.querySelector('button[type="submit"]');
+            
+            // Get values and trim
+            const name = nameInput.value.trim();
+            const message = messageInput.value.trim();
+            
+            console.log('📝 Form submission:', { name, message, nameLength: name.length, messageLength: message.length });
+            
+            // VALIDATION: Check if fields are empty
+            if (!name || !message) {
+                console.warn('⚠️ Validation failed: Empty fields');
+                
+                // Reset message styling
+                msgEl.style.cssText = 'margin-top: 15px; padding: 15px; border-radius: 6px; text-align: center; display: block; font-weight: bold; font-size: 1.05rem; color: #ff6b6b; background: rgba(255, 107, 107, 0.1); border: 2px solid #ff6b6b; box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);';
+                msgEl.textContent = '❌ Silakan isi semua field (Nama dan Komentar)';
+                
+                // Auto-hide error message
+                setTimeout(() => {
+                    msgEl.style.display = 'none';
+                }, 3000);
+                
+                return; // STOP HERE - don't continue
+            }
+            
+            // ALL VALIDATIONS PASSED - proceed with submission
+            console.log('✅ Validation passed. Submitting comment...');
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengirim...';
+            
+            try {
+                // Submit to Firebase
+                await submitComment(name, message);
+                console.log('✅ Comment submitted successfully to Firebase');
+                
+                // Reset message styling
+                msgEl.style.cssText = 'margin-top: 15px; padding: 15px; border-radius: 6px; text-align: center; display: block; font-weight: bold; font-size: 1.1rem; color: #51cf66; background: rgba(81, 207, 102, 0.1); border: 2px solid #51cf66; box-shadow: 0 4px 12px rgba(81, 207, 102, 0.3);';
+                msgEl.textContent = '✅ Berhasil! Komentar Anda telah dikirim.';
+                
+                // Reset form fields
+                this.reset();
+                
+                // Reload comments display
+                await displayComments();
+                
+                // Close modal & message after 2 seconds
+                setTimeout(() => {
+                    console.log('🔄 Closing modal...');
+                    document.getElementById('commentModal').style.display = 'none';
+                    msgEl.style.display = 'none';
+                    msgEl.style.cssText = ''; // Clear all styles
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Kirim Komentar';
+                }, 2000);
+                
+            } catch (error) {
+                console.error('❌ Error submitting comment:', error);
+                
+                // Reset message styling
+                msgEl.style.cssText = 'margin-top: 15px; padding: 15px; border-radius: 6px; text-align: center; display: block; font-weight: bold; font-size: 1.05rem; color: #ff6b6b; background: rgba(255, 107, 107, 0.1); border: 2px solid #ff6b6b; box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);';
+                msgEl.textContent = '❌ Gagal: ' + error.message;
+                
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Kirim Komentar';
+                
+                // Auto-hide error message
+                setTimeout(() => {
+                    msgEl.style.display = 'none';
+                }, 4000);
+            }
+        });
+
+        // Display Comments Function - Load from Firestore
+        let allComments = [];
+        let showingAllComments = false;
+        
+        async function displayComments(showAll = false) {
+            try {
+                const result = await loadComments(showAll);
+                const display = document.getElementById('commentsDisplay');
+                const seeMoreContainer = document.getElementById('seeMoreContainer');
+                
+                allComments = result.comments; // Store displayed comments
+                
+                if (result.totalComments === 0) {
+                    display.innerHTML = '<div style="text-align: center; color: #a89168; font-family: \'Crimson Text\', serif; font-size: 1.1rem; padding: 40px;">Belum ada komentar. Jadilah yang pertama memberikan komentar!</div>';
+                    seeMoreContainer.style.display = 'none';
+                    return;
+                }
+                
+                // Show see more button if there are more than 4 comments
+                if (result.totalComments > 4) {
+                    seeMoreContainer.style.display = 'block';
+                } else {
+                    seeMoreContainer.style.display = 'none';
+                }
+                
+                let html = '';
+                result.comments.forEach(comment => {
+                    html += `
+                        <div style="background: linear-gradient(145deg, rgba(139, 111, 71, 0.15), rgba(26, 15, 10, 0.95)); border: 2px solid rgba(212, 175, 55, 0.25); border-radius: 8px; padding: 25px; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);">
+                            <div style="color: #d4af37; font-family: 'Cinzel', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 12px; text-shadow: 0 1px 3px rgba(0,0,0,0.3);">
+                                ✍️ ${comment.name}
+                            </div>
+                            <div style="color: #e8d4b8; font-family: 'Crimson Text', serif; font-size: 1rem; line-height: 1.7; margin-bottom: 15px; opacity: 0.95;">
+                                ${comment.message}
+                            </div>
+                            <div style="color: #a89168; font-family: 'Crimson Text', serif; font-size: 0.9rem; padding-top: 10px; border-top: 1px solid rgba(212, 175, 55, 0.15);">
+                                📅 ${comment.date}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                display.innerHTML = html;
+                
+            } catch (error) {
+                console.error('Error loading comments from Firestore:', error);
+                const display = document.getElementById('commentsDisplay');
+                display.innerHTML = '<div style="text-align: center; color: #a89168; font-family: \'Crimson Text\', serif; font-size: 1.1rem; padding: 40px;">Loading comments... Jika tidak muncul, silakan refresh halaman.</div>';
+            }
+        }
+        
+        // See More button handler - Toggle between showing 4 and all comments
+        document.getElementById('seeMoreBtn').addEventListener('click', async function() {
+            showingAllComments = !showingAllComments; // Toggle state
+            await displayComments(showingAllComments);
+            
+            // Update button text and styling based on state
+            const btn = document.getElementById('seeMoreBtn');
+            if (showingAllComments) {
+                btn.textContent = '📖 Tampilkan Sedikit Komentar';
+                btn.classList.add('hidden-state');
+            } else {
+                btn.textContent = '📖 Lihat Semua Komentar';
+                btn.classList.remove('hidden-state');
+            }
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            const commentModal = document.getElementById('commentModal');
+            
+            if (e.target === commentModal) {
+                commentModal.style.display = 'none';
+            }
+        });
+
+        // Close floating panel when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#fontSettingsBtn') && !e.target.closest('#fontSettingsPanel')) {
+                document.getElementById('fontSettingsPanel').style.display = 'none';
+            }
+        });
+
+        // Display comments on page load
+        displayComments();
+
+        // Load chapters
+        document.addEventListener('DOMContentLoaded', function() {
+            // Trigger chapters.js to load chapter grid
+            // This will be handled by the module script tag
+        });
+
+        // Show loading overlay when navigating to chapter
+        document.addEventListener('click', function(e) {
+            const chapterCard = e.target.closest('.chapter-card');
+            if (chapterCard) {
+                const overlay = document.getElementById('loadingOverlay');
+                if (overlay) {
+                    overlay.style.display = 'flex';
+                    overlay.style.opacity = '1';
+                }
+                // Set timeout to hide overlay if page doesn't load (max 3 seconds)
+                setTimeout(() => {
+                    const overlay = document.getElementById('loadingOverlay');
+                    if (overlay && overlay.style.display === 'flex') {
+                        overlay.style.opacity = '0';
+                        setTimeout(() => {
+                            overlay.style.display = 'none';
+                        }, 200);
+                    }
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

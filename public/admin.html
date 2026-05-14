@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Admin Panel - Motion County Story</title>
+    <link rel="stylesheet" href="src/css/styles.css?v=20251112">
+    <link rel="stylesheet" href="src/css/admin.css?v=20251123">
+    <script type="module" src="src/js/admin-auth.js"></script>
+    <script type="module" src="src/js/script.module.js"></script>
+    
+    <!-- VISITOR IP TRACKER -->
+    <script type="module" src="src/js/visitor-tracker.js"></script>
+
+    <!-- REAL SECURITY CONSOLE - ADMIN PAGE -->
+    <script type="module">
+        // Load security console for admin page
+        import { initSecurityConsole } from './src/js/security-console.js';
+        
+        // Initialize security console
+        initSecurityConsole();
+    </script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="admin-header-content">
+                <div class="admin-branding">
+                    <h1>Admin Panel</h1>
+                    <div class="admin-subtitle">Komunitas Ayah Bunda @rumahKami</div>
+                </div>
+                <nav class="admin-nav">
+                    <a href="index.html" class="btn btn-secondary">🏠 Kembali ke Cerita</a>
+                    <button onclick="logout()" class="btn btn-danger">🚪 Logout</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Segment Management Section -->
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>✍️ Tambah Segmen Baru</h2>
+                </div>
+                <form id="segmentForm" class="admin-form">
+                    <!-- NEW CHAPTER SECTION - PROMINENT AT TOP -->
+                    <div class="chapter-creation-card">
+                        <div class="chapter-header">
+                            <h3>➕ Buat Chapter Baru (opsional)</h3>
+                            <p class="chapter-hint">Jika ingin membuat chapter baru sebelum menambah segmen</p>
+                        </div>
+                        <div class="chapter-input-group">
+                            <input type="text" id="newChapterInput" placeholder="Masukkan judul chapter baru..." class="chapter-input">
+                            <button id="createInlineChapterBtn" type="button" class="btn btn-primary btn-create-chapter">Buat Chapter</button>
+                        </div>
+                    </div>
+
+                    <!-- MAIN FORM GRID -->
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="segmentTitle">Judul Segmen</label>
+                            <input type="text" id="segmentTitle" placeholder="Contoh: Pertemuan Pertama di Stasiun" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="segmentChapterSelect">Pilih Chapter</label>
+                            <div class="input-with-btn">
+                                <select id="segmentChapterSelect" required></select>
+                                <button id="refreshChaptersBtn" type="button" class="btn btn-sm">🔄</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="segmentImage">Gambar Ilustrasi (opsional)</label>
+                            <input type="file" id="segmentImage" accept="image/*">
+                            <small>Gambar akan dioptimasi secara otomatis</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="segmentImageUrl">URL Gambar (opsional)</label>
+                            <input type="url" id="segmentImageUrl" placeholder="https://example.com/gambar.jpg">
+                            <small>Gunakan salah satu: upload file atau URL</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="segmentContent">Isi Cerita</label>
+                        <textarea id="segmentContent" placeholder="Tulis atau paste segmen cerita di sini..." rows="8" required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">➕ Tambah Segmen</button>
+                        <button type="button" class="btn btn-secondary" onclick="window.bersihkanForm()">🔄 Reset Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Donation Management Section -->
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>💝 Kelola Donasi</h2>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Donasi</div>
+                            <div class="stat-value" id="totalDonationsStats">Rp 0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Jumlah Donasi</div>
+                            <div class="stat-value" id="countDonationsStats">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Donatur Unik</div>
+                            <div class="stat-value" id="uniqueDonorsStats">0</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Rata-rata Donasi</div>
+                            <div class="stat-value" id="averageDonationsStats">Rp 0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Donation Form -->
+                <div class="form-container">
+                    <h3>➕ Tambah Donasi Manual</h3>
+                    <form id="addDonationForm" class="admin-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="adminDonorName">Nama Donatur</label>
+                                <input type="text" id="adminDonorName" placeholder="Nama lengkap" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminDonationAmount">Jumlah Donasi (Rp)</label>
+                                <input type="number" id="adminDonationAmount" placeholder="100000" min="1000" step="1000" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">➕ Tambah Donasi</button>
+                        </div>
+                        <div id="adminDonationMessage" class="form-message" style="display: none;"></div>
+                    </form>
+                </div>
+
+                <!-- Donations List -->
+                <div class="list-container">
+                    <h3>📋 Daftar Donasi Terbaru</h3>
+                    <div id="donationsList" class="donations-table-wrapper">
+                        <p class="loading-text">Loading...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Information Box -->
+            <section class="admin-section">
+                <div class="info-box">
+                    <h3>📌 Informasi Admin</h3>
+                    <ul>
+                        <li>Segmen yang ditambahkan akan muncul di halaman utama cerita</li>
+                        <li>Pastikan memilih chapter yang benar sebelum menambahkan segmen</li>
+                        <li>Gambar akan dioptimasi secara otomatis untuk kinerja yang lebih baik</li>
+                        <li>Untuk melihat hasil, kunjungi halaman utama cerita</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="admin-footer">
+            <p>© 2024 Komunitas Ayah Bunda @rumahKami - MotionCounty Roleplay</p>
+            <p>Admin Panel</p>
+        </footer>
+    </div>
+
+    <script type="module">
+        import { 
+            submitDonation, 
+            getDonations, 
+            getDonationStats, 
+            formatCurrency 
+        } from './src/js/donation-handler.js';
+
+        // ===== DONATION MANAGEMENT =====
+        let refreshInterval = null;
+
+        // Load and display donation statistics
+        async function loadDonationStats() {
+            try {
+                const stats = await getDonationStats();
+                
+                document.getElementById('totalDonationsStats').textContent = formatCurrency(stats.totalAmount);
+                document.getElementById('countDonationsStats').textContent = stats.donationCount;
+                document.getElementById('uniqueDonorsStats').textContent = stats.uniqueDonors;
+                document.getElementById('averageDonationsStats').textContent = formatCurrency(stats.averageAmount);
+            } catch (error) {
+                console.error('Error loading donation stats:', error);
+            }
+        }
+
+        // Load and display donations list
+        async function loadDonationsList() {
+            try {
+                const donations = await getDonations();
+                const container = document.getElementById('donationsList');
+                
+                if (donations.length === 0) {
+                    container.innerHTML = '<p style="color: #b8a480; text-align: center; padding: 20px;">Belum ada donasi.</p>';
+                    return;
+                }
+
+                let html = '<table style="width: 100%; border-collapse: collapse;">';
+                html += '<thead><tr style="border-bottom: 2px solid #8b6f47;"><th style="padding: 10px; text-align: left; color: #d4af37;">Nama</th><th style="padding: 10px; text-align: right; color: #d4af37;">Jumlah</th><th style="padding: 10px; text-align: left; color: #d4af37;">Tanggal</th></tr></thead><tbody>';
+                
+                donations.forEach(donation => {
+                    const dateStr = donation.createdAt ? new Date(donation.createdAt).toLocaleDateString('id-ID', { 
+                        year: 'numeric', 
+                        month: 'short', 
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }) : 'N/A';
+                    
+                    html += `
+                        <tr style="border-bottom: 1px solid rgba(139, 111, 71, 0.3); hover: background rgba(139, 111, 71, 0.1);">
+                            <td style="padding: 12px; color: #e8d4b8;">${donation.name}</td>
+                            <td style="padding: 12px; text-align: right; color: #ffeb3b; font-weight: bold;">${formatCurrency(donation.amount)}</td>
+                            <td style="padding: 12px; color: #b8a480; font-size: 0.9rem;">${dateStr}</td>
+                        </tr>
+                    `;
+                });
+                
+                html += '</tbody></table>';
+                container.innerHTML = html;
+            } catch (error) {
+                console.error('Error loading donations list:', error);
+                document.getElementById('donationsList').innerHTML = '<p style="color: #ff6b6b;">Error loading donations</p>';
+            }
+        }
+
+        // Add donation form handler
+        document.getElementById('addDonationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('adminDonorName');
+            const amountInput = document.getElementById('adminDonationAmount');
+            const msgEl = document.getElementById('adminDonationMessage');
+            const submitBtn = this.querySelector('button[type="submit"]');
+            
+            const name = nameInput.value.trim();
+            const amount = parseInt(amountInput.value);
+            
+            console.log('📝 Admin donation submission:', { name, amount });
+            
+            // Validation
+            if (!name) {
+                msgEl.style.cssText = 'margin-top: 15px; padding: 15px; border-radius: 6px; text-align: center; display: block; font-weight: bold; font-size: 1.05rem; color: #ff6b6b; background: rgba(255, 107, 107, 0.1); border: 2px solid #ff6b6b; box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);';
+                msgEl.textContent = '❌ Silakan masukkan nama donatur';
+                setTimeout(() => msgEl.style.display = 'none', 3000);
+                return;
+            }
+            
+            if (!amount || amount < 1000) {
+                msgEl.style.cssText = 'margin-top: 15px; padding: 15px; border-radius: 6px; text-align: center; display: block; font-weight: bold; font-size: 1.05rem; color: #ff6b6b; background: rgba(255, 107, 107, 0.1); border: 2px solid #ff6b6b; box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);';
+                msgEl.textContent = '❌ Jumlah donasi minimal Rp 1.000';
+                setTimeout(() => msgEl.style.display = 'none', 3000);
+                return;
+            }
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Memproses...';
+            
+            try {
+                await submitDonation(name, amount);
+                console.log('✅ Donation added successfully');
+                
+                msgEl.style.cssText = 'margin-top: 15px; padding: 15px; border-radius: 6px; text-align: center; display: block; font-weight: bold; font-size: 1.1rem; color: #51cf66; background: rgba(81, 207, 102, 0.1); border: 2px solid #51cf66; box-shadow: 0 4px 12px rgba(81, 207, 102, 0.3);';
+                msgEl.textContent = '✅ Donasi berhasil ditambahkan!';
+                
+                // Reset form
+                this.reset();
+                
+                // Reload data
+                await loadDonationStats();
+                await loadDonationsList();
+                
+                // Auto-hide message
+                setTimeout(() => {
+                    msgEl.style.display = 'none';
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '➕ Tambah Donasi';
+                }, 3000);
+                
+            } catch (error) {
+                console.error('❌ Error adding donation:', error);
+                msgEl.style.cssText = 'margin-top: 15px; padding: 15px; border-radius: 6px; text-align: center; display: block; font-weight: bold; font-size: 1.05rem; color: #ff6b6b; background: rgba(255, 107, 107, 0.1); border: 2px solid #ff6b6b; box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);';
+                msgEl.textContent = '❌ Error: ' + error.message;
+                
+                submitBtn.disabled = false;
+                submitBtn.textContent = '➕ Tambah Donasi';
+                
+                setTimeout(() => msgEl.style.display = 'none', 4000);
+            }
+        });
+
+        // Load initial data
+        loadDonationStats();
+        loadDonationsList();
+
+        // Auto-refresh every 10 seconds
+        refreshInterval = setInterval(async () => {
+            await loadDonationStats();
+            await loadDonationsList();
+        }, 10000);
+
+        // Cleanup interval on page unload
+        window.addEventListener('beforeunload', () => {
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+            }
+        });
+    </script>
+    
+</body>
+</html>

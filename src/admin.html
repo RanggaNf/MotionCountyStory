@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Kehilangan Dan Harapan</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+    <link rel="stylesheet" href="src/css/admin.css">
+    <script type="module" src="src/js/admin-auth.js"></script>
+    <script type="module" src="src/js/script.module.js"></script>
+    <style>
+        body {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="vintage-border top"></div>
+    <div class="vintage-border bottom"></div>
+    <div class="vintage-border left"></div>
+    <div class="vintage-border right"></div>
+    
+    <header>
+        <h1>Admin Panel</h1>
+        <div class="subtitle">Kehilangan Dan Harapan</div>
+        <div class="admin-nav">
+            <a href="index.html" class="btn">🏠 Kembali ke Cerita</a>
+            <button onclick="logout()" class="btn">🚪 Logout</button>
+        </div>
+    </header>
+    
+    <div class="admin-panel" id="adminPanel">
+        <h2>✍️ Tambah Segmen Baru</h2>
+        <form id="segmentForm">
+            <div class="form-group">
+                <label for="segmentTitle">Judul Segmen:</label>
+                <input type="text" id="segmentTitle" placeholder="Contoh: Pertemuan Pertama di Stasiun" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="segmentImage">Gambar Ilustrasi (opsional):</label>
+                <input type="file" id="segmentImage" accept="image/*">
+                <small style="color: #a89168; display: block; margin-top: 5px;">
+                    Gambar akan dioptimasi secara otomatis untuk tampilan terbaik.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="segmentImageUrl">Atau Gunakan URL Gambar (opsional):</label>
+                <input type="url" id="segmentImageUrl" placeholder="https://example.com/gambar.jpg" style="padding:8px;background:rgba(26,15,10,0.7);border:2px solid #8b6f47;color:#e8d4b8;">
+                <small style="color: #a89168; display: block; margin-top: 5px;">
+                    Masukkan URL lengkap ke gambar jika sudah ada online. Abaikan jika menggunakan upload file di atas.
+                </small>
+            </div>
+            
+            <div class="form-group">
+                <label for="segmentContent">Isi Cerita:</label>
+                <textarea id="segmentContent" placeholder="Tulis atau paste segmen cerita di sini..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="segmentChapterSelect">Pilih Chapter:</label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <select id="segmentChapterSelect" style="flex:1;padding:8px;background:rgba(26,15,10,0.7);border:2px solid #8b6f47;color:#e8d4b8;"></select>
+                    <button id="refreshChaptersBtn" type="button" class="btn">🔄</button>
+                </div>
+                <small style="color:#a89168; display:block;margin-top:6px;">Jika belum ada chapter, buat baru di panel migrasi atau gunakan input di bawah.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="newChapterInput">Buat Chapter Baru (opsional):</label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <input type="text" id="newChapterInput" placeholder="Judul chapter baru..." style="flex:1;padding:8px;background:rgba(26,15,10,0.7);border:2px solid #8b6f47;color:#e8d4b8;" />
+                    <button id="createInlineChapterBtn" type="button" class="btn">➕ Chapter</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn">➕ Tambah Segmen</button>
+            <button type="button" class="btn" onclick="window.bersihkanForm()">🔄 Reset Form</button>
+        </form>
+    </div>
+
+    <div class="admin-info" style="margin-top: 2rem; padding: 1rem; background: rgba(26,15,10,0.7); border: 2px solid #8b6f47; border-radius: 8px;">
+        <h3 style="color: #e8d4b8; margin-bottom: 1rem;">📌 Informasi Admin</h3>
+        <ul style="color: #a89168; list-style-type: none; padding: 0;">
+            <li style="margin-bottom: 0.5rem;">• Segmen yang ditambahkan akan muncul di halaman utama cerita</li>
+            <li style="margin-bottom: 0.5rem;">• Pastikan memilih chapter yang benar sebelum menambahkan segmen</li>
+            <li style="margin-bottom: 0.5rem;">• Gambar akan dioptimasi secara otomatis untuk kinerja yang lebih baik</li>
+            <li style="margin-bottom: 0.5rem;">• Untuk melihat hasil, kunjungi halaman utama cerita</li>
+        </ul>
+    </div>
+    
+    <footer>
+        <p>© 2024 Kehilangan Dan Harapan - MotionCounty Roleplay</p>
+        <p>Admin Panel</p>
+    </footer>
+    
+</body>
+</html>

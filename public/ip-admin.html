@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - IP Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0f3460, #16213e);
+            border: 2px solid #e94560;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 24px rgba(233, 69, 96, 0.2);
+        }
+        
+        .header h1 {
+            color: #e94560;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .header p {
+            color: #a0a0a0;
+            font-size: 0.95rem;
+        }
+        
+        .section {
+            background: rgba(22, 33, 62, 0.8);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .section-title {
+            color: #00d4ff;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #00d4ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: rgba(15, 52, 96, 0.6);
+            border: 1px solid #00d4ff;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .stat-card .number {
+            font-size: 2rem;
+            color: #00d4ff;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .stat-card .label {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        
+        th {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            color: #00d4ff;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            border: 1px solid #333;
+            padding: 12px;
+            color: #e0e0e0;
+        }
+        
+        tr:hover {
+            background: rgba(0, 212, 255, 0.05);
+        }
+        
+        .ip-cell {
+            font-family: 'Courier New', monospace;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+        
+        .status-active {
+            color: #e94560;
+            background: rgba(233, 69, 96, 0.2);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .status-inactive {
+            color: #00d4ff;
+            background: rgba(0, 212, 255, 0.2);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .btn-primary {
+            background: #00d4ff;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+        
+        .btn-primary:hover {
+            background: #00b8d4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+        }
+        
+        .btn-danger {
+            background: #e94560;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .btn-danger:hover {
+            background: #d93550;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(233, 69, 96, 0.3);
+        }
+        
+        .btn-success {
+            background: #00d965;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+        
+        .btn-success:hover {
+            background: #00b850;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 217, 101, 0.3);
+        }
+        
+        .btn-warning {
+            background: #ffaa00;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+        
+        .btn-warning:hover {
+            background: #ff9500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 170, 0, 0.3);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #00d4ff;
+        }
+        
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #a0a0a0;
+            font-style: italic;
+        }
+        
+        .alert {
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        .alert-success {
+            background: rgba(0, 217, 101, 0.2);
+            border: 1px solid #00d965;
+            color: #00d965;
+        }
+        
+        .alert-error {
+            background: rgba(233, 69, 96, 0.2);
+            border: 1px solid #e94560;
+            color: #e94560;
+        }
+        
+        .alert-info {
+            background: rgba(0, 212, 255, 0.2);
+            border: 1px solid #00d4ff;
+            color: #00d4ff;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: #16213e;
+            margin: 5% auto;
+            padding: 25px;
+            border: 2px solid #e94560;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e94560;
+        }
+        
+        .modal-header h2 {
+            color: #e94560;
+        }
+        
+        .close-modal {
+            color: #e94560;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: #ff5577;
+            transform: rotate(90deg);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #00d4ff;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background: rgba(26, 26, 46, 0.8);
+            border: 1px solid #333;
+            color: #e0e0e0;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 15px;
+        }
+        
+        .pagination button {
+            padding: 8px 12px;
+            background: rgba(0, 212, 255, 0.2);
+            border: 1px solid #00d4ff;
+            color: #00d4ff;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination button.active {
+            background: #00d4ff;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+        
+        .pagination button:hover {
+            background: rgba(0, 212, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-shield-alt"></i> Admin Panel - IP Blacklist Management</h1>
+            <p>Manage blocked IPs dan delete injection comments dari website</p>
+        </div>
+        
+        <!-- Alerts -->
+        <div id="successAlert" class="alert alert-success"></div>
+        <div id="errorAlert" class="alert alert-error"></div>
+        <div id="infoAlert" class="alert alert-info"></div>
+        
+        <!-- Stats Section -->
+        <div class="section">
+            <div class="section-title"><i class="fas fa-chart-bar"></i> Statistics</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="label">🚫 Blocked IPs</div>
+                    <div class="number" id="blockedIPCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">⚠️ Injection Comments</div>
+                    <div class="number" id="injectionCommentCount">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Blocked IPs Section -->
+        <div class="section">
+            <div class="section-title"><i class="fas fa-ban"></i> Blocked IPs</div>
+            <button class="btn btn-primary" onclick="loadBlockedIPs()">
+                <i class="fas fa-sync"></i> Refresh
+            </button>
+            <div id="blockedIPsList" class="table-container" style="margin-top: 15px;">
+                <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+            </div>
+        </div>
+        
+        <!-- Injection Comments Section -->
+        <div class="section">
+            <div class="section-title"><i class="fas fa-exclamation-triangle"></i> Injection Comments</div>
+            <button class="btn btn-warning" onclick="loadInjectionComments()">
+                <i class="fas fa-sync"></i> Refresh
+            </button>
+            <button class="btn btn-danger" onclick="deleteAllInjectionComments()">
+                <i class="fas fa-trash"></i> Delete All Suspicious Comments
+            </button>
+            <div id="injectionCommentsList" class="table-container" style="margin-top: 15px;">
+                <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+            </div>
+        </div>
+        
+        <!-- Manual Block IP -->
+        <div class="section">
+            <div class="section-title"><i class="fas fa-plus-circle"></i> Manual Block IP</div>
+            <button class="btn btn-danger" onclick="openManualBlockModal()">
+                <i class="fas fa-lock"></i> Block IP Address
+            </button>
+        </div>
+    </div>
+    
+    <!-- Manual Block IP Modal -->
+    <div id="blockIPModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Block IP Address</h2>
+                <span class="close-modal" onclick="closeManualBlockModal()">&times;</span>
+            </div>
+            <form onsubmit="submitManualBlock(event)">
+                <div class="form-group">
+                    <label for="blockIP">IP Address</label>
+                    <input type="text" id="blockIP" placeholder="e.g., 203.0.113.45" required>
+                </div>
+                <div class="form-group">
+                    <label for="blockReason">Reason</label>
+                    <textarea id="blockReason" placeholder="Why is this IP being blocked?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-danger" style="width: 100%;">
+                    <i class="fas fa-lock"></i> Block IP
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { 
+            getBlockedIPsList, 
+            unblockIP, 
+            blockIPManually,
+            getInjectionComments, 
+            deleteComment,
+            deleteAllInjectionComments as deleteAllInjectionCommentsAPI,
+            getIPManagementStats 
+        } from './src/js/ip-manager.js';
+        import { getAuth } from 'https://www.gstatic.com/firebasejs/10.6.0/firebase-auth.js';
+
+        const auth = getAuth();
+
+        // Check if user is authenticated
+        auth.onAuthStateChanged(user => {
+            if (!user) {
+                window.location.href = '/login.html';
+            } else {
+                console.log('✅ Authenticated as:', user.email);
+                loadData();
+            }
+        });
+
+        async function loadData() {
+            await loadBlockedIPs();
+            await loadInjectionComments();
+            await loadStats();
+        }
+
+        // Load Stats
+        async function loadStats() {
+            const stats = await getIPManagementStats();
+            document.getElementById('blockedIPCount').textContent = stats.totalBlockedIPs;
+            document.getElementById('injectionCommentCount').textContent = stats.totalInjectionComments;
+        }
+
+        // Load Blocked IPs
+        window.loadBlockedIPs = async function() {
+            const container = document.getElementById('blockedIPsList');
+            container.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+            
+            const blockedIPs = await getBlockedIPsList();
+            
+            if (blockedIPs.length === 0) {
+                container.innerHTML = '<div class="empty-message">No blocked IPs at the moment</div>';
+                return;
+            }
+            
+            let html = '<table><thead><tr><th>IP Address</th><th>Reason</th><th>Blocked At</th><th>Attempts</th><th>Actions</th></tr></thead><tbody>';
+            
+            blockedIPs.forEach(item => {
+                const blockedAt = item.blocked_at ? new Date(item.blocked_at.seconds * 1000).toLocaleDateString('id-ID') : 'N/A';
+                html += `
+                    <tr>
+                        <td class="ip-cell">${item.ip}</td>
+                        <td>${item.reason || 'N/A'}</td>
+                        <td>${blockedAt}</td>
+                        <td>${item.injection_attempts || 0}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-success" onclick="unblockIPAction('${item.id}', '${item.ip}')">
+                                    <i class="fas fa-unlock"></i> Unblock
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        };
+
+        // Load Injection Comments
+        window.loadInjectionComments = async function() {
+            const container = document.getElementById('injectionCommentsList');
+            container.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+            
+            const comments = await getInjectionComments();
+            
+            if (comments.length === 0) {
+                container.innerHTML = '<div class="empty-message">No injection comments detected</div>';
+                return;
+            }
+            
+            let html = '<table><thead><tr><th>Name</th><th>Message</th><th>IP</th><th>Attempt #</th><th>Date</th><th>Actions</th></tr></thead><tbody>';
+            
+            comments.forEach(comment => {
+                const date = comment.createdAt || 'N/A';
+                const message = comment.message.substring(0, 50) + (comment.message.length > 50 ? '...' : '');
+                html += `
+                    <tr>
+                        <td>${comment.name}</td>
+                        <td><code style="background: rgba(233,69,96,0.2); padding: 4px; border-radius: 3px;">${message}</code></td>
+                        <td class="ip-cell">${comment.user_ip || 'N/A'}</td>
+                        <td><span class="status-active">${comment.injection_attempt_number || 1}</span></td>
+                        <td>${date}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-danger" onclick="deleteCommentAction('${comment.id}')">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        };
+
+        // Unblock IP Action
+        window.unblockIPAction = async function(docId, ip) {
+            if (!confirm(`Unblock IP: ${ip}?`)) return;
+            
+            const success = await unblockIP(docId, 'Manual unblock by admin');
+            
+            if (success) {
+                showAlert('success', `✅ IP ${ip} has been unblocked!`);
+                loadBlockedIPs();
+                loadStats();
+            } else {
+                showAlert('error', '❌ Failed to unblock IP');
+            }
+        };
+
+        // Delete Comment Action
+        window.deleteCommentAction = async function(commentId) {
+            if (!confirm('Delete this injection comment?')) return;
+            
+            const success = await deleteComment(commentId);
+            
+            if (success) {
+                showAlert('success', '✅ Comment deleted successfully');
+                loadInjectionComments();
+                loadStats();
+            } else {
+                showAlert('error', '❌ Failed to delete comment');
+            }
+        };
+
+        // Delete All Injection Comments
+        window.deleteAllInjectionComments = async function() {
+            if (!confirm('Delete ALL injection comments? This cannot be undone!')) return;
+            
+            showAlert('info', '⏳ Deleting all injection comments...');
+            const deletedCount = await deleteAllInjectionCommentsAPI();
+            
+            showAlert('success', `✅ Deleted ${deletedCount} injection comments!`);
+            loadInjectionComments();
+            loadStats();
+        };
+
+        // Manual Block IP Modal
+        window.openManualBlockModal = function() {
+            document.getElementById('blockIPModal').style.display = 'block';
+        };
+
+        window.closeManualBlockModal = function() {
+            document.getElementById('blockIPModal').style.display = 'none';
+            document.getElementById('blockIP').value = '';
+            document.getElementById('blockReason').value = '';
+        };
+
+        window.submitManualBlock = async function(event) {
+            event.preventDefault();
+            
+            const ip = document.getElementById('blockIP').value.trim();
+            const reason = document.getElementById('blockReason').value.trim();
+            
+            showAlert('info', '⏳ Blocking IP...');
+            const success = await blockIPManually(ip, reason);
+            
+            if (success) {
+                showAlert('success', `✅ IP ${ip} blocked successfully!`);
+                closeManualBlockModal();
+                loadBlockedIPs();
+                loadStats();
+            } else {
+                showAlert('error', '❌ Failed to block IP (might already be blocked)');
+            }
+        };
+
+        // Show Alert
+        function showAlert(type, message) {
+            const alert = document.getElementById(`${type}Alert`);
+            alert.textContent = message;
+            alert.style.display = 'block';
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('blockIPModal');
+            if (event.target === modal) {
+                closeManualBlockModal();
+            }
+        };
+
+        // Initial load
+        loadData();
+    </script>
+</body>
+</html>

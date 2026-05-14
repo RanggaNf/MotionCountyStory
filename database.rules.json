@@ -1,0 +1,41 @@
+{
+  "rules": {
+    ".read": "root.child('publicRead').val() === true",
+    "views": {
+      "$chapterId": {
+        ".read": true,
+        ".write": "auth != null && (root.child('admin').child(auth.uid).val() === true || auth.token.admin === true)",
+        ".validate": "newData.hasChildren(['count', 'lastViewed'])",
+        "count": {
+          ".read": true,
+          ".write": false,
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+        },
+        "lastViewed": {
+          ".read": true,
+          ".write": false,
+          ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/)"
+        }
+      }
+    },
+    "chapters": {
+      ".read": true,
+      ".write": "auth != null && (root.child('admin').child(auth.uid).val() === true || auth.token.admin === true)",
+      "$chapterId": {
+        ".validate": "newData.hasChildren(['title', 'content'])"
+      }
+    },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null && (root.child('admin').child(auth.uid).val() === true || auth.token.admin === true)"
+    },
+    "admin": {
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": "auth != null && auth.token.admin === true"
+    },
+    "publicRead": {
+      ".read": true,
+      ".write": false
+    }
+  }
+}

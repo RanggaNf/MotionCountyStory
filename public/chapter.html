@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Takdir Ven Louis dan Athas Vhawa - Motion County Story</title>
+    <link rel="stylesheet" href="src/css/styles.css?v=20251112">
+    <link rel="stylesheet" href="src/css/landing.css?v=20251112">
+    <link rel="stylesheet" href="src/css/index.css?v=20251112">
+    <link rel="stylesheet" href="src/css/floating-buttons.css?v=20251117">
+    <link rel="stylesheet" href="src/css/audio-reader.css?v=20251117">
+    <link rel="stylesheet" href="src/css/comments-modern.css?v=20251120">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="module" src="src/js/views-counter.js"></script>
+    <script src="src/js/settings.js"></script>
+    <script src="src/js/navigation.js"></script>
+    <script type="module" src="src/js/music-player.js"></script>
+    <script type="module" src="src/js/audio-reader.js"></script>
+    <script type="module" src="src/js/comments-modern.js"></script>
+    
+    <!-- VISITOR IP TRACKER -->
+    <script type="module" src="src/js/visitor-tracker.js"></script>
+    
+    <!-- REAL SECURITY CONSOLE - PUBLIC PAGE -->
+    <script type="module">
+        import { initPublicSecurityConsole } from './src/js/security-console-public.js';
+        initPublicSecurityConsole();
+    </script>
+    
+    <style>
+        /* Hide browser's default validation messages */
+        input:invalid,
+        textarea:invalid {
+            box-shadow: none !important;
+        }
+        
+        /* Disable HTML5 validation popup */
+        :invalid {
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- READING PROGRESS BAR -->
+    <div class="progress-bar" id="progressBar" style="position: fixed; top: 0; left: 0; width: 0; height: 4px; background: linear-gradient(90deg, #d4af37 0%, #ffeb3b 50%, #d4af37 100%); box-shadow: 0 0 12px rgba(212, 175, 55, 0.7); z-index: 9999; transition: width 0.3s ease;"></div>
+
+    <!-- Vintage Borders -->
+    <div class="vintage-border top"></div>
+    <div class="vintage-border bottom"></div>
+    <div class="vintage-border left"></div>
+    <div class="vintage-border right"></div>
+
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="top-nav">
+        <span class="nav-brand" style="cursor: default;">
+            <i class="fas fa-book-open"></i>
+            MOTION COUNTY STORY
+        </span>
+        <ul class="nav-menu">
+            <li><a href="/" class="active">Story</a></li>
+            <li><a href="/#chapters">Chapters</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/support.html">Support</a></li>
+        </ul>
+        <button class="nav-toggle">☰</button>
+    </nav>
+
+    <!-- FLOATING BUTTONS CONTAINER -->
+    <div class="floating-buttons-container">
+        <!-- Font Settings Button -->
+        <button class="floating-btn floating-btn-font" id="fontSettingsBtn" title="Ukuran Font">
+            <i class="fas fa-font"></i>
+        </button>
+        
+        <!-- Music Button -->
+        <!-- (Music button dibuat oleh music-player.js) -->
+        
+        <!-- Audio Reader Button -->
+        <!-- (Audio Reader button dibuat oleh audio-reader.js) -->
+    </div>
+
+    <!-- FONT SETTINGS FLOATING PANEL -->
+    <div class="floating-panel" id="fontSettingsPanel">
+        <div style="color: #d4af37; font-family: 'Cinzel', serif; font-size: 0.9rem; margin-bottom: 10px; font-weight: 600; text-align: center;">
+            ⚙️ Ukuran Font
+        </div>
+        <div class="font-size-controls" style="display: flex; flex-direction: column; gap: 8px;">
+            <button class="font-size-btn" data-size="small" style="background: rgba(139, 111, 71, 0.5); border: 1px solid #8b6f47; color: #e8d4b8; padding: 6px 10px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; width: 100%; text-align: center; font-family: 'Crimson Text', serif; font-size: 0.85rem;">
+                📝 Kecil
+            </button>
+            <button class="font-size-btn" data-size="normal" style="background: rgba(139, 111, 71, 0.5); border: 1px solid #8b6f47; color: #e8d4b8; padding: 6px 10px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; width: 100%; text-align: center; font-family: 'Crimson Text', serif; font-size: 0.85rem;">
+                📄 Normal
+            </button>
+            <button class="font-size-btn" data-size="large" style="background: rgba(139, 111, 71, 0.5); border: 1px solid #8b6f47; color: #e8d4b8; padding: 6px 10px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; width: 100%; text-align: center; font-family: 'Crimson Text', serif; font-size: 0.85rem;">
+                📖 Besar
+            </button>
+            <button class="font-size-btn" data-size="xlarge" style="background: rgba(139, 111, 71, 0.5); border: 1px solid #8b6f47; color: #e8d4b8; padding: 6px 10px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; width: 100%; text-align: center; font-family: 'Crimson Text', serif; font-size: 0.85rem;">
+                📕 Sangat Besar
+            </button>
+        </div>
+    </div>
+
+    <style>
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4) !important;
+        }
+        
+        .floating-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .font-size-btn:hover {
+            border-color: #d4af37 !important;
+            color: #d4af37 !important;
+        }
+    </style>
+
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Story Container (Chapter View Only) -->
+    <div class="story-container" id="storyContainer" style="padding-top: 100px;">
+        <div id="chapterContent"></div>
+    </div>
+
+    <!-- COMMENTS SECTION - MODERN -->
+    <section class="comments-section-modern" id="commentsSection">
+        <!-- Header -->
+        <div class="comments-header">
+            <h2>💬 Komentar & Saran Pembaca</h2>
+            <p>Bagikan pemikiran Anda tentang chapter ini</p>
+        </div>
+
+        <!-- Comment Form -->
+        <div class="comments-form-container">
+            <h3>Tambahkan Komentar</h3>
+            <form id="commentsModernForm" novalidate>
+                <div class="comment-form-group">
+                    <label for="commentsModernName">Nama Anda (max 2 kata)</label>
+                    <input type="text" id="commentsModernName" placeholder="Contoh: Keanu atau Keanu Reeves" autocomplete="off" required>
+                </div>
+                <div class="comment-form-group">
+                    <label for="commentsModernMessage">Komentar Anda</label>
+                    <textarea id="commentsModernMessage" placeholder="Tuliskan komentar Anda..." autocomplete="off" required></textarea>
+                </div>
+                <button type="submit" class="comment-submit-btn">📤 Kirim Komentar</button>
+                <div id="commentsModernMessage_result" class="comment-message"></div>
+            </form>
+        </div>
+
+        <!-- Comments List -->
+        <div class="comments-list-container">
+            <div id="commentsEmptyState" class="comments-empty-state" style="display: none;">
+                <p>📭 Belum ada komentar</p>
+                <p>Jadilah yang pertama memberikan komentar!</p>
+            </div>
+            <div id="commentsModernList" class="comments-list"></div>
+        </div>
+
+        <!-- See More Button -->
+        <div class="comments-see-more-container">
+            <button id="commentsSeemoreBtn" class="comments-see-more-btn">📖 Lihat Semua Komentar</button>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(26, 15, 10, 0.95); display: flex; z-index: 9999; align-items: center; justify-content: center; opacity: 1; transition: opacity 0.3s ease;">
+        <div style="width: 60px; height: 60px; border: 4px solid rgba(212, 175, 55, 0.2); border-top: 4px solid #d4af37; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+        <style>
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        </style>
+    </div>
+
+    <footer>
+        <div style="text-align: center; padding: 40px 20px;">
+            <p>© 2025 Raden Siem</p>
+            <p style="margin-top: 10px;">Ditulis oleh Raden Siem dari Cerita Roleplay Akbar Ranggers &amp; Yaraayay</p>
+        </div>
+    </footer>
+
+    <!-- Hidden Chapter Filter -->
+    <select id="chapterFilter" style="display: none;"></select>
+
+    <script type="module">
+        import { 
+            getFirestore,
+            collection,
+            query,
+            where,
+            orderBy,
+            getDocs,
+            doc,
+            getDoc
+        } from 'https://www.gstatic.com/firebasejs/10.6.0/firebase-firestore.js';
+        import { db } from './src/config/firebase-config.js';
+        import { incrementViewCount } from './src/js/views-counter.js';
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function hideOverlay() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                overlay.style.opacity = '0';
+                setTimeout(() => { 
+                    overlay.style.display = 'none';
+                }, 200);
+            }
+        }
+
+        async function loadChapterContent() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const chapterId = params.get('chapter');
+
+                if (!chapterId) {
+                    window.location.href = '/';
+                    return;
+                }
+
+                // Increment view count
+                await incrementViewCount(chapterId);
+
+                // Get chapter info
+                const chapterRef = doc(db, 'chapters', chapterId);
+                const chapterSnap = await getDoc(chapterRef);
+
+                if (!chapterSnap.exists()) {
+                    document.getElementById('chapterContent').innerHTML = '<div class="no-segments">Chapter tidak ditemukan.</div>';
+                    hideOverlay();
+                    return;
+                }
+
+                const chapter = { id: chapterId, ...chapterSnap.data() };
+
+                // Get segments for this chapter
+                const segRef = collection(db, 'segments');
+                let segments = [];
+
+                try {
+                    // Fetch segments without ordering (will sort in JS for speed)
+                    const q = query(segRef, where('chapterId', '==', chapterId));
+                    const segSnap = await getDocs(q);
+                    segSnap.forEach(d => segments.push({ id: d.id, ...d.data() }));
+                    // Sort by timestamp in JavaScript
+                    segments.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+                } catch (fetchErr) {
+                    console.error('Error fetching segments:', fetchErr);
+                    segments = [];
+                }
+
+                // Render chapter
+                let html = `
+                    <div class="chapter-header">
+                        <h2 class="chapter-number">Chapter ${escapeHtml(String(chapter.order || ''))}</h2>
+                        <h1 class="chapter-title">${escapeHtml(chapter.title || '')}</h1>
+                    </div>
+                `;
+
+                if (segments.length === 0) {
+                    html += '<div class="no-segments">Belum ada segmen di chapter ini.</div>';
+                } else {
+                    segments.forEach(seg => {
+                        // Format content: split by newlines and create proper paragraphs
+                        const contentLines = seg.content.split('\n').filter(line => line.trim());
+                        const formattedContent = contentLines
+                            .map(line => `<p style="text-indent: 2em; margin-bottom: 1.5em; line-height: 2; text-align: justify; color: #f5e6d3; font-size: 1.1em;">${escapeHtml(line.trim())}</p>`)
+                            .join('');
+                        
+                        html += `
+                            <div class="segment">
+                                <div class="segment-inner">
+                                    ${seg.title ? `<h3 class="segment-title">${escapeHtml(seg.title)}</h3>` : ''}
+                                    ${seg.imageUrl || seg.image ? `<div class="segment-image-wrap"><img class="segment-image" src="${escapeHtml(seg.imageUrl || seg.image)}" alt="${escapeHtml(seg.title || '')}" loading="lazy" onerror="this.style.display='none'"/></div>` : ''}
+                                    <div class="segment-content">${formattedContent}</div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                // Add navigation buttons
+                try {
+                    const allChapters = await getDocs(query(collection(db, 'chapters'), orderBy('order', 'asc')));
+                    const chapters = [];
+                    allChapters.forEach(d => chapters.push({ id: d.id, ...d.data() }));
+
+                    // Sort by order if orderBy didn't work
+                    chapters.sort((a, b) => (a.order || 0) - (b.order || 0));
+
+                    const currentIndex = chapters.findIndex(c => c.id === chapterId);
+                    const prevChapter = currentIndex > 0 ? chapters[currentIndex - 1] : null;
+                    const nextChapter = currentIndex < chapters.length - 1 ? chapters[currentIndex + 1] : null;
+
+                    html += '<div class="chapter-navigation">';
+                    
+                    if (prevChapter) {
+                        html += `
+                            <a href="chapter.html?chapter=${prevChapter.id}" class="nav-button prev">
+                                <span class="arrow">←</span>
+                                <span class="chapter-info">
+                                    <span class="nav-label">CHAPTER SEBELUMNYA</span>
+                                    <span class="chapter-title">CHAPTER ${escapeHtml(String(prevChapter.order || ''))} : ${escapeHtml(prevChapter.title.toUpperCase())}</span>
+                                </span>
+                            </a>
+                        `;
+                    }
+
+                    if (nextChapter) {
+                        html += `
+                            <a href="chapter.html?chapter=${nextChapter.id}" class="nav-button next">
+                                <span class="chapter-info">
+                                    <span class="nav-label">CHAPTER SELANJUTNYA</span>
+                                    <span class="chapter-title">CHAPTER ${escapeHtml(String(nextChapter.order || ''))} : ${escapeHtml(nextChapter.title.toUpperCase())}</span>
+                                </span>
+                                <span class="arrow">→</span>
+                            </a>
+                        `;
+                    }
+
+                    html += '</div>';
+                } catch (navErr) {
+                    console.error('Error loading navigation:', navErr);
+                }
+
+                document.getElementById('chapterContent').innerHTML = html;
+                hideOverlay();
+                window.scrollTo(0, 0);
+
+            } catch (error) {
+                console.error('Error loading chapter:', error);
+                document.getElementById('chapterContent').innerHTML = '<div class="no-segments">Gagal memuat chapter. Silakan kembali dan coba lagi.</div>';
+                hideOverlay();
+            }
+        }
+
+        // Load chapter when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadChapterContent);
+        } else {
+            loadChapterContent();
+        }
+
+        // ===== READING PROGRESS BAR =====
+        const progressBar = document.getElementById('progressBar');
+        if (progressBar) {
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrolled = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                progressBar.style.width = scrolled + '%';
+            });
+        }
+
+        // ===== UNIFIED FLOATING PANELS MANAGER =====
+        function initFloatingPanelsManager() {
+            const panelIds = ['fontSettingsPanel', 'musicControlPanel', 'audioReaderPanel'];
+            const buttonIds = ['fontSettingsBtn', 'musicBtn', 'audioReaderBtn'];
+
+            // Setup: Close all panels when clicking outside
+            document.addEventListener('click', (e) => {
+                const isClickOnButton = buttonIds.some(id => e.target.closest(`#${id}`));
+                const isClickOnPanel = panelIds.some(id => e.target.closest(`#${id}`));
+
+                // Jika klik di area lain (bukan button/panel), tutup semua panel
+                if (!isClickOnButton && !isClickOnPanel) {
+                    panelIds.forEach(id => {
+                        const panel = document.getElementById(id);
+                        if (panel) panel.style.display = 'none';
+                    });
+                }
+            });
+
+            // Setup: Close other panels when opening one
+            buttonIds.forEach(buttonId => {
+                const button = document.getElementById(buttonId);
+                if (button) {
+                    button.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        
+                        // Tentukan panel mana yang akan dibuka
+                        let targetPanelId = null;
+                        if (buttonId === 'fontSettingsBtn') targetPanelId = 'fontSettingsPanel';
+                        if (buttonId === 'musicBtn') targetPanelId = 'musicControlPanel';
+                        if (buttonId === 'audioReaderBtn') targetPanelId = 'audioReaderPanel';
+
+                        // Tutup semua panel lain
+                        panelIds.forEach(id => {
+                            const panel = document.getElementById(id);
+                            if (panel && id !== targetPanelId) {
+                                panel.style.display = 'none';
+                            }
+                        });
+                    });
+                }
+            });
+        }
+
+        // Tunggu DOM ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initFloatingPanelsManager);
+        } else {
+            initFloatingPanelsManager();
+        }
+
+        // Font Settings Handler
+        const fontBtn = document.getElementById('fontSettingsBtn');
+        if (fontBtn) {
+            fontBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const panel = document.getElementById('fontSettingsPanel');
+                if (panel) {
+                    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+                }
+            });
+        }
+
+        document.querySelectorAll('.font-size-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const size = this.dataset.size;
+                const sizes = { small: '14px', normal: '16px', large: '18px', xlarge: '20px' };
+                document.body.style.fontSize = sizes[size];
+                localStorage.setItem('fontSize', size);
+                const panel = document.getElementById('fontSettingsPanel');
+                if (panel) panel.style.display = 'none';
+            });
+        });
+
+        // Load saved font size
+        const savedFontSize = localStorage.getItem('fontSize') || 'normal';
+        const sizes = { small: '14px', normal: '16px', large: '18px', xlarge: '20px' };
+        document.body.style.fontSize = sizes[savedFontSize];
+    </script>
+</body>
+</html>
